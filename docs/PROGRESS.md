@@ -1,5 +1,31 @@
 # Tiến độ Device Lab
 
+## Nền kỹ thuật dùng chung — bản local, 04/12/2026
+
+Áp dụng nền CSS dùng chung từ layout VI/EN cho trang chủ, danh mục, công cụ, quyền riêng tư và quản trị. Nền gồm lưới mảnh, ánh xanh ngọc và tím ở rìa, mờ dần khi xuống nội dung. Dùng màu riêng cho Dark/Light và hỗ trợ chế độ tương phản cao. Thay đổi nằm ở `src/app/globals.css` và `tokens.css`.
+
+Build, typecheck, lint và Prettier đạt. 20/20 bài E2E trên Chromium, Firefox, WebKit và Chromium mobile xác minh đủ 104 tuyến công cụ VI/EN, điều hướng, bố cục và các thao tác mẫu điểm ảnh/fullscreen phù hợp khả năng trình duyệt. Kiểm tra trực tiếp 24 tổ hợp trang/nền/kích thước và 16 lần axe màu chữ đạt. Canvas kiểm tra điểm ảnh xuất đúng đen, trắng và đỏ ở cả hai nền. Bản duyệt chạy tại [127.0.0.1:3100](http://127.0.0.1:3100/vi).
+
+## Tinh chỉnh nền Thi gõ — bản local, 04/12/2026
+
+Khung Thi gõ dùng nền trung tính với điểm tím nhạt ở góc. Đoạn mẫu và ô nhập dùng mặt nền riêng, còn đồng hồ và thẻ điểm dùng màu nhấn nhẹ. Các biến nền áp dụng theo `data-engine='vietnamese-typing'` trong `src/components/tools/workbench.css` và được dùng ở `typing.module.css`, `competition.module.css`. Giữ bố cục và luồng Thi gõ hiện có.
+
+`pnpm build`, `pnpm typecheck`, `pnpm lint` và Prettier ba stylesheet đều đạt. Playwright đạt 12/12 bài liên quan trên Chromium, Firefox, WebKit và Chromium mobile. Kiểm tra trực tiếp VI/EN, nền sáng/tối ở 320, 390 và 1.440 px, axe đạt. Tương phản chữ đoạn mẫu trên nền đạt khoảng 6,79:1 ở Light và 7,75:1 ở Dark. Mở [bản Thi gõ local](http://127.0.0.1:3100/vi/keyboard/vietnamese-typing?challenge=morning-v1) để duyệt nền.
+
+## Làm nổi bật trang chủ và Thi gõ — bản local, 04/12/2026
+
+Trang chủ có thẻ Thi gõ 60 giây sau ô tìm và lối tắt theo vấn đề. **Thi ngay** mở đề đang giới thiệu, còn **Xem bảng tuần** mở đúng bảng và đưa focus tới khu vực xếp hạng. Keyboard Tester, Tạo mã QR và Nén ảnh có hình minh họa riêng bằng CSS và icon. Phím minh họa phản hồi khi rê chuột hoặc focus, đồng thời tôn trọng chế độ giảm chuyển động.
+
+Màn Thi gõ đặt bộ chọn đề, nút bắt đầu và đồng hồ sát vùng gõ. Khi hết giờ, focus chuyển tới kết quả nếu người dùng còn ở ô nhập. Hai thẻ WPM và độ chính xác đứng trước các thao tác tải PNG và gửi điểm. Biểu mẫu email chỉ xuất hiện sau khi người thi chọn **Gửi lên bảng tuần**. Giữ đủ 52 công cụ và VI/EN. Registry, cách tính điểm, API và SQLite của bảng tuần dùng như bản trước.
+
+File chính gồm `src/app/[locale]/page.tsx`, CSS trang chủ và thẻ công cụ, `tool-visual.tsx`, các component Thi gõ và bảng tuần, bộ dịch VI/EN, `tests/e2e/interface.spec.ts` và `tests/e2e/typing-public-ranking.spec.ts`. Quy chuẩn bố cục cập nhật trong `design.md`.
+
+`pnpm build`, `pnpm typecheck`, `pnpm lint` và quét secret đạt. Nhóm i18n, Thi gõ, API SQLite và Registry Tiện ích đạt 22/22. Playwright đạt 91/92 ở lượt chính trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Một bài WebKit chạm timeout trong lượt chính, sau đó đạt khi chạy riêng bằng cùng mã và cùng bài. Các bài kiểm tra gồm 104 trang VI/EN, focus của lối tắt bảng tuần và vùng kết quả, gửi điểm sau 60 giây, hai khổ PNG, bố cục ở 320 px và chữ 200%. HTTP smoke đạt healthcheck và 60 tuyến. Đã xem ảnh desktop/mobile, xác minh vùng kết quả ở 320, 375, 414, 768 px và hiệu ứng thẻ khi giảm chuyển động.
+
+Đo 24 lượt Lighthouse mobile sạch qua HTTPS local, 3 lượt mỗi trang cho mỗi bản. Bản mới đạt median 86 và 88 ở hai trang chủ, 83 và 96 ở đề Thi gõ VI/EN. Ba trang còn dưới mục tiêu 90. TBT dao động rõ giữa các lượt và kéo điểm xuống. Chi tiết và đối chiếu với bản trước ở [Hiệu năng](PERFORMANCE.md#trang-chủ-và-thi-gõ--đo-bản-local-04122026).
+
+Mở bản duyệt [trang chủ](http://127.0.0.1:3100/vi), [Thi gõ](http://127.0.0.1:3100/vi/keyboard/vietnamese-typing?challenge=morning-v1) và [Tiện ích](http://127.0.0.1:3100/vi/utilities). Bản này phục vụ để duyệt local.
+
 ## Đã phát hành bảng xếp hạng Thi gõ theo tuần — 04/12/2026
 
 a.ap.vn đang phục vụ `25d2920`. Người thi dùng biệt danh và email để gửi điểm. Mỗi email giữ điểm tốt nhất theo đề trong tuần. API công khai chỉ trả bảng tuần đang mở và luôn bỏ trường email. Quản trị riêng có thể đọc email, chốt tuần, mở tuần mới và xóa dữ liệu đã chốt theo tuần hoặc tháng. Xác minh cả hai khổ PNG tải được trên HTTPS ngay sau lượt thi mà chưa cần nhập email. Giữ đủ 52 công cụ, 104 trang VI/EN và sitemap 126 URL. [Thi gõ VI](https://a.ap.vn/vi/keyboard/vietnamese-typing?challenge=morning-v1) · [Quản trị VI](https://a.ap.vn/vi/admin/typing-leaderboard)

@@ -132,7 +132,13 @@
     "searchExample": "Thử tìm phím bị lặp, đổi đơn vị…",
     "clear": "Xóa tìm kiếm nhanh",
     "noResults": "Chưa tìm thấy công cụ. Thử từ khóa ngắn hơn như “bàn phím” hoặc “đổi đơn vị”.",
-    "browseAll": "Xem tất cả {count} công cụ"
+    "browseAll": "Xem tất cả {count} công cụ",
+    "typing": {
+      "title": "Thi gõ tiếng Việt 60 giây",
+      "description": "Thử tốc độ gõ, xem độ chính xác và so điểm trên bảng tuần.",
+      "start": "Thi ngay",
+      "ranking": "Xem bảng tuần"
+    }
   },
   "browse": "Khám phá công cụ",
   "privacyShort": "Chạy trên thiết bị của bạn",
@@ -739,6 +745,9 @@
         "startHelp": "Bấm trước khi gõ để có thể gửi điểm sau lượt 60 giây.",
         "ready": "Lượt công khai đã sẵn sàng",
         "readyHelp": "Đồng hồ chạy khi bạn bắt đầu gõ.",
+        "inProgress": "Đang thi lượt công khai",
+        "viewBoard": "Xem bảng tuần",
+        "openPublish": "Gửi lên bảng tuần",
         "publish": "Gửi kết quả công khai",
         "email": "Email liên hệ",
         "publishHelp": "Cần biệt danh và email để gửi điểm. Mỗi email giữ lượt tốt nhất theo đề trong tuần. Chỉ quản trị viên thấy email.",

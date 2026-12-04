@@ -3,7 +3,7 @@ import { ListOrdered, RefreshCw } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import type { TypingChallengeId } from '@/lib/typing/competition';
-import type { PublicTypingEntry } from '@/lib/typing/leaderboard';
+import { typingLeaderboardAnchor, type PublicTypingEntry } from '@/lib/typing/leaderboard';
 import type { TypingRanking } from './leaderboard-client';
 import styles from './competition.module.css';
 
@@ -23,14 +23,17 @@ export function TypingPublicRanking<Entry extends PublicTypingEntry>({
   const t = useTranslations('typing.competition');
   const format = useFormatter();
 
-  if (board?.enabled === false) return null;
-
   function number(value: number) {
     return format.number(value, { maximumFractionDigits: 1 });
   }
 
   return (
-    <section className={styles.panel} aria-labelledby="typing-public-ranking-label">
+    <section
+      id={typingLeaderboardAnchor}
+      tabIndex={-1}
+      className={`${styles.panel} ${styles.publicBoard}`}
+      aria-labelledby="typing-public-ranking-label"
+    >
       <div className={styles.boardHeader}>
         <div>
           <h2 id="typing-public-ranking-label">
@@ -53,9 +56,9 @@ export function TypingPublicRanking<Entry extends PublicTypingEntry>({
           ref={refreshButtonRef}
           variant="outline"
           onClick={() => {
-            if (!pending) refresh();
+            if (!pending && board?.enabled !== false) refresh();
           }}
-          aria-disabled={pending}
+          aria-disabled={pending || board?.enabled === false}
         >
           <RefreshCw aria-hidden="true" />
           {t('public.refresh')}
@@ -91,7 +94,7 @@ export function TypingPublicRanking<Entry extends PublicTypingEntry>({
         <p role="status" className={styles.empty}>
           {pending
             ? t('public.loading')
-            : !board
+            : !board?.enabled
               ? t('public.errors.unavailable')
               : board.entries.length === 0
                 ? t('public.empty')

@@ -17,6 +17,7 @@ import {
   Flame,
   Gauge,
   Keyboard,
+  ListOrdered,
   NotebookPen,
   RotateCcw,
   Rows3,
@@ -34,6 +35,7 @@ import { saveSummary, writePreference } from '@/lib/storage/preferences';
 import { accentTopics, mostFrequentAccent, type AccentCounts } from '@/lib/typing/accents';
 import { challengePassages } from '@/lib/typing/challenge-passages';
 import { typingChallengeIds, type TypingChallengeId } from '@/lib/typing/competition';
+import { typingLeaderboardAnchor } from '@/lib/typing/leaderboard';
 import { typingDifficulties, type TypingDifficulty } from '@/lib/typing/difficulty';
 import {
   practiceGroups,
@@ -132,6 +134,7 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
   const [saveMessage, setSaveMessage] = useState<'saved' | 'storageError' | ''>('');
   const [accentTotals, setAccentTotals] = useState<AccentCounts>({});
   const input = useRef<HTMLTextAreaElement>(null);
+  const resultSection = useRef<HTMLElement>(null);
   const promptArea = useRef<HTMLDivElement>(null);
   const session = useRef(newSession());
   const selected: PracticeLesson = practiceLessons[lesson];
@@ -157,6 +160,19 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
   const remaining = typingDurationMs - elapsed;
   const seconds = isTimed ? Math.ceil(remaining / 1000) : Math.floor(elapsed / 1000);
   const timer = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+
+  useEffect(() => {
+    if (mode === 'competition' && window.location.hash === `#${typingLeaderboardAnchor}`) {
+      document.getElementById(typingLeaderboardAnchor)?.focus();
+    }
+  }, [mode]);
+
+  useEffect(() => {
+    if (mode === 'competition' && result && document.activeElement === input.current) {
+      resultSection.current?.focus({ preventScroll: true });
+      resultSection.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [mode, result]);
 
   const finish = useCallback(
     (now: number) => {
@@ -316,9 +332,24 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
     return format.number(value, { maximumFractionDigits: 1 });
   }
 
+  const competitionPanel = mode === 'competition' && (
+    <TypingCompetition
+      key={`${challenge}:${result?.time ?? ''}`}
+      challenge={challenge}
+      ticket={ticket}
+      publicEnabled={leaderboard.board?.enabled === true}
+      onPublished={() => {
+        leaderboard.changePage(1);
+        leaderboard.refresh();
+      }}
+      score={result && { time: result.time, correct: result.correct, accuracy: result.accuracy }}
+    />
+  );
+
   return (
     <div
       className={styles.workspace}
+      data-typing-mode={mode}
       data-typing-state={result ? 'finished' : started ? 'active' : 'ready'}
     >
       <div className={styles.toolbar}>
@@ -345,50 +376,6 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
             );
           })}
         </div>
-        {mode === 'competition' && (
-          <div className={competitionStyles.settings}>
-            <div className={competitionStyles.field}>
-              <label htmlFor="typing-challenge">{t('competition.challenge')}</label>
-              <select
-                id="typing-challenge"
-                value={challenge}
-                onChange={(event) => {
-                  reset();
-                  setChallenge(event.target.value as TypingChallengeId);
-                }}
-              >
-                {typingChallengeIds.map((id) => (
-                  <option key={id} value={id}>
-                    {t(`competition.challenges.${id}`)}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {ready && (
-              <CopyButton
-                label={t('competition.copyLink')}
-                value={`${window.location.origin}${window.location.pathname}?challenge=${challenge}`}
-              />
-            )}
-            <p>{t('competition.rules')}</p>
-            {leaderboard.board?.enabled && !started && (
-              <div className={competitionStyles.publicStart}>
-                <Button
-                  disabled={publicStart === 'pending' || !!ticket}
-                  onClick={() => void startPublicAttempt()}
-                >
-                  {ticket ? <Check aria-hidden="true" /> : <Trophy aria-hidden="true" />}
-                  {t(ticket ? 'competition.public.ready' : 'competition.public.start')}
-                </Button>
-                <p role="status">
-                  {t(
-                    `competition.public.${publicStart === 'idle' ? 'startHelp' : publicStart === 'error' ? 'errors.unavailable' : publicStart === 'pending' ? 'working' : 'readyHelp'}`,
-                  )}
-                </p>
-              </div>
-            )}
-          </div>
-        )}
         {mode === 'practice' && (
           <div className={styles.modes} role="group" aria-label={t('practiceGroup')}>
             {practiceGroups.map((group) => {
@@ -452,6 +439,71 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
         )}
       </div>
       <div className={styles.desk}>
+        {mode === 'competition' && (
+          <div className={competitionStyles.settings}>
+            <div className={competitionStyles.field}>
+              <label htmlFor="typing-challenge">{t('competition.challenge')}</label>
+              <select
+                id="typing-challenge"
+                value={challenge}
+                onChange={(event) => {
+                  reset();
+                  setChallenge(event.target.value as TypingChallengeId);
+                }}
+              >
+                {typingChallengeIds.map((id) => (
+                  <option key={id} value={id}>
+                    {t(`competition.challenges.${id}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            {ready && (
+              <CopyButton
+                label={t('competition.copyLink')}
+                value={`${window.location.origin}${window.location.pathname}?challenge=${challenge}`}
+              />
+            )}
+            <a href={`#${typingLeaderboardAnchor}`} className="button button-ghost">
+              <ListOrdered aria-hidden="true" />
+              {t('competition.public.viewBoard')}
+            </a>
+            <p>{t('competition.rules')}</p>
+            {(leaderboard.pending || leaderboard.board?.enabled) && (
+              <div className={competitionStyles.publicStart}>
+                {started ? (
+                  <span className={competitionStyles.publicStartStatus}>
+                    {result ? <Check aria-hidden="true" /> : <Timer aria-hidden="true" />}
+                    {t(
+                      result
+                        ? 'done'
+                        : ticket
+                          ? 'competition.public.inProgress'
+                          : 'competition.public.privateAttempt',
+                    )}
+                  </span>
+                ) : (
+                  <>
+                    <Button
+                      disabled={
+                        !leaderboard.board?.enabled || publicStart === 'pending' || !!ticket
+                      }
+                      onClick={() => void startPublicAttempt()}
+                    >
+                      {ticket ? <Check aria-hidden="true" /> : <Trophy aria-hidden="true" />}
+                      {t(ticket ? 'competition.public.ready' : 'competition.public.start')}
+                    </Button>
+                    <p role="status">
+                      {t(
+                        `competition.public.${publicStart === 'idle' ? 'startHelp' : publicStart === 'error' ? 'errors.unavailable' : publicStart === 'pending' ? 'working' : 'readyHelp'}`,
+                      )}
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+        )}
         <div className={styles.timer}>
           <span className={styles.timerLabel}>
             <Timer aria-hidden="true" />
@@ -559,16 +611,26 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
         {result ? t('done') : ''}
       </p>
       {result && (
-        <section className={styles.results} aria-labelledby="typing-result-label">
+        <section
+          ref={resultSection}
+          tabIndex={mode === 'competition' ? -1 : undefined}
+          className={styles.results}
+          aria-labelledby="typing-result-label"
+        >
           <h2 id="typing-result-label">{t('result')}</h2>
+          {mode === 'competition' && (
+            <dl className={styles.scoreMetrics}>
+              <Metric label={t('wpm')} value={number(result.wpm)} />
+              <Metric label={t('accuracy')} value={number(result.accuracy)} unit="%" />
+            </dl>
+          )}
+          {competitionPanel}
           <dl className={styles.metrics}>
-            {isTimed && (
-              <>
-                <Metric label={t('cpm')} value={number(result.cpm)} />
-                <Metric label={t('wpm')} value={number(result.wpm)} />
-              </>
+            {isTimed && <Metric label={t('cpm')} value={number(result.cpm)} />}
+            {mode === 'timed' && <Metric label={t('wpm')} value={number(result.wpm)} />}
+            {mode !== 'competition' && (
+              <Metric label={t('accuracy')} value={number(result.accuracy)} unit="%" />
             )}
-            <Metric label={t('accuracy')} value={number(result.accuracy)} unit="%" />
             <Metric label={t('correct')} value={result.correct} />
             <Metric label={t('entered')} value={result.entered} />
           </dl>
@@ -634,21 +696,8 @@ function TypingSession({ linkedChallenge }: { linkedChallenge: TypingChallengeId
       )}
       {mode === 'competition' ? (
         <>
-          {!result && <TypingPublicRanking challenge={challenge} leaderboard={leaderboard} />}
-          <TypingCompetition
-            key={`${challenge}:${result?.time ?? ''}`}
-            challenge={challenge}
-            ticket={ticket}
-            publicEnabled={leaderboard.board?.enabled === true}
-            onPublished={() => {
-              leaderboard.changePage(1);
-              leaderboard.refresh();
-            }}
-            score={
-              result && { time: result.time, correct: result.correct, accuracy: result.accuracy }
-            }
-          />
-          {result && <TypingPublicRanking challenge={challenge} leaderboard={leaderboard} />}
+          <TypingPublicRanking challenge={challenge} leaderboard={leaderboard} />
+          {!result && competitionPanel}
         </>
       ) : (
         <TypingHistory level={timedLevel} />

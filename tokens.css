@@ -20,6 +20,9 @@
   --color-violet: #c4adff;
   --color-teal: #74d9c4;
   --color-amber: #f4c277;
+  --color-backdrop-grid: color-mix(in srgb, var(--color-accent) 13%, transparent);
+  --color-backdrop-teal: color-mix(in srgb, var(--color-teal) 18%, transparent);
+  --color-backdrop-violet: color-mix(in srgb, var(--color-violet) 23%, transparent);
   --color-shadow: #02050b;
   --shadow-panel: 0 24px 64px -28px var(--color-shadow);
   --shadow-hover: 0 16px 32px -20px var(--color-shadow);
@@ -97,6 +100,9 @@
   --color-violet: #6b43b5;
   --color-teal: #176e61;
   --color-amber: #8b5208;
+  --color-backdrop-grid: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --color-backdrop-teal: color-mix(in srgb, var(--color-teal) 10%, transparent);
+  --color-backdrop-violet: color-mix(in srgb, var(--color-violet) 14%, transparent);
   --color-shadow: #b5c2d5;
   --color-control-border: #7b8ba2;
 }

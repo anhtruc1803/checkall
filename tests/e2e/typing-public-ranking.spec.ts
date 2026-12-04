@@ -47,10 +47,16 @@ test('publishes only after consent, shares the same challenge and lets admin hid
     await expect(page.getByRole('heading', { name: vi.typing.result })).toBeVisible({
       timeout: 75_000,
     });
+    await expect(page.getByRole('region', { name: vi.typing.result, exact: true })).toBeFocused();
     const archive = page.getByRole('region', { name: t.ranking });
+    const openPublish = archive.getByRole('button', { name: t.public.openPublish });
+    await expect(openPublish).toHaveAttribute('aria-expanded', 'false');
+    await expect(archive.getByLabel(t.public.email)).toHaveCount(0);
+    await expect(archive.getByRole('button', { name: t.download, exact: true })).toBeEnabled();
+    await openPublish.click();
+    await expect(openPublish).toHaveAttribute('aria-expanded', 'true');
     const publish = archive.getByRole('button', { name: t.public.publish });
     await expect(publish).toBeDisabled();
-    await expect(archive.getByRole('button', { name: t.download, exact: true })).toBeEnabled();
     await archive.getByLabel(t.nickname).fill(nickname);
     await expect(publish).toBeDisabled();
     await archive.getByLabel(t.public.email).fill(email);

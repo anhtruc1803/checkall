@@ -27,7 +27,7 @@ import {
   Grid2X2,
   Hand,
   Hourglass,
-  Image,
+  Image as ImageIcon,
   Keyboard,
   ListFilter,
   Pilcrow,
@@ -111,7 +111,7 @@ export const toolVisuals: Readonly<Record<string, ToolVisual>> = {
   U07: [Ruler, '2 m', '200 cm'],
   U08: [CalendarDays, '01/06', '03/06'],
   U09: [QrCode, 'QR · PNG'],
-  U10: [Image, '1600 px', '800 px'],
+  U10: [ImageIcon, '1600 px', '800 px'],
 };
 
 export function ToolIcon({
@@ -145,20 +145,45 @@ export function ToolArtwork({
   const result = id === 'U01' ? wordExample : visual?.[2];
   return (
     <div className={styles.artwork} data-tool-art={id} data-category={category} aria-hidden="true">
-      <div className={styles.artFrame}>
-        {result ? (
-          <div className={styles.exampleFlow}>
+      {id === 'B01' ? (
+        <div className={styles.keycaps}>
+          {['A', 'S', 'D', 'F'].map((key) => (
+            <kbd key={key}>{key}</kbd>
+          ))}
+        </div>
+      ) : id === 'U09' ? (
+        <div className={styles.qrPreview}>
+          <QrCode size={45} strokeWidth={1.8} />
+          <span>QR</span>
+        </div>
+      ) : id === 'U10' ? (
+        <div className={styles.imagePreview}>
+          <div>
+            <ImageIcon size={25} />
             <span>{example}</span>
-            <ArrowLeftRight size={14} />
+          </div>
+          <ArrowLeftRight size={16} />
+          <div>
+            <ImageIcon size={20} />
             <span>{result}</span>
           </div>
-        ) : (
-          <>
-            <ToolIcon id={id} category={category} size={39} />
-            {example && <span className={styles.sample}>{example}</span>}
-          </>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className={styles.artFrame}>
+          {result ? (
+            <div className={styles.exampleFlow}>
+              <span>{example}</span>
+              <ArrowLeftRight size={14} />
+              <span>{result}</span>
+            </div>
+          ) : (
+            <>
+              <ToolIcon id={id} category={category} size={39} />
+              {example && <span className={styles.sample}>{example}</span>}
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -132,7 +132,13 @@
     "searchExample": "Try repeating keys or unit converter…",
     "clear": "Clear quick search",
     "noResults": "No matching tools. Try a shorter term such as “keyboard” or “unit converter”.",
-    "browseAll": "Browse all {count} tools"
+    "browseAll": "Browse all {count} tools",
+    "typing": {
+      "title": "60-second Vietnamese typing contest",
+      "description": "Test your speed and accuracy, then compare scores on the weekly leaderboard.",
+      "start": "Start typing contest",
+      "ranking": "View weekly leaderboard"
+    }
   },
   "browse": "Explore tools",
   "privacyShort": "Runs on your device",
@@ -739,6 +745,9 @@
         "startHelp": "Select this before typing to submit your score after the 60-second attempt.",
         "ready": "Public attempt ready",
         "readyHelp": "The timer begins when you start typing.",
+        "inProgress": "Public attempt in progress",
+        "viewBoard": "View weekly leaderboard",
+        "openPublish": "Post to weekly leaderboard",
         "publish": "Submit public score",
         "email": "Contact email",
         "publishHelp": "Enter a nickname and email to submit. Each email keeps the best score per challenge each week. Only the administrator can see your email.",

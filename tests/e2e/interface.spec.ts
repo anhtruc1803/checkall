@@ -142,6 +142,27 @@ test('main navigation separates devices and utilities and supports keyboard dism
   await expect(dialog).toBeHidden();
 });
 
+test('homepage links open the typing contest and move focus to the weekly board', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const locale of ['vi', 'en'] as const) {
+    const messages = locale === 'vi' ? vi : en;
+    const { typing } = messages.homeDiscovery;
+    const path = `/${locale}/keyboard/vietnamese-typing?challenge=morning-v1`;
+    await page.goto(`/${locale}`);
+    const spotlight = page.getByRole('region', { name: typing.title });
+    await expect(spotlight.getByRole('link', { name: typing.start })).toHaveAttribute('href', path);
+    const ranking = spotlight.getByRole('link', { name: typing.ranking });
+    await ranking.focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(`${path}#typing-public-ranking`);
+    const board = page.getByRole('region', { name: messages.typing.competition.public.heading });
+    await expect(board).toBeFocused();
+    await expect(board.getByRole('heading')).toBeInViewport();
+  }
+});
+
 const reflowTargets =
   '.brand, .header-actions, .primary-nav button, .primary-nav > a, #device-nav, #device-nav a, #main h1, [role="search"], #by-problem a, .category-shortcut, .filter, .catalog-item, .searchbox, .lab-scene, .scene-control, .scene-hint, .home-device-summary .device-row';
 

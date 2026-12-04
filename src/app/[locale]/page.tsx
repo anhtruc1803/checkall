@@ -1,18 +1,22 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
-import { ShieldCheck, ArrowRight, Layers3 } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Layers3, Timer, ListOrdered } from 'lucide-react';
 import PolicyLink from '@/components/navigation/policy-link';
 import { CategoryArt } from '@/components/tools/category-art';
 import { LabScene } from '@/components/tools/lab-scene';
 import { ProblemChooser } from '@/components/tools/problem-chooser';
 import { DeviceOverview } from '@/components/tools/device-overview';
 import { ToolCard } from '@/components/tools/tool-card';
+import { ToolArtwork } from '@/components/tools/tool-visual';
 import { Catalog } from '@/components/tools/catalog';
 import { HomeToolSearch } from '@/components/tools/home-tool-search';
 import styles from '@/components/tools/home-discovery.module.css';
 import { categories, publishedTools as tools, getToolSearchIndex } from '@/lib/tools/registry';
 import type { Locale } from '@/lib/i18n/routing';
 import { pageMetadata } from '@/lib/seo/metadata';
+import { typingChallengeIds } from '@/lib/typing/competition';
+import { typingLeaderboardAnchor } from '@/lib/typing/leaderboard';
+import { toolHref } from '@/lib/tools/search';
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale });
@@ -23,6 +27,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   setRequestLocale(locale);
   const t = await getTranslations();
   const index = getToolSearchIndex(locale);
+  const typingTool = tools.find(({ id }) => id === 'B06')!;
+  const typingHref = `${toolHref(typingTool, locale)}?challenge=${typingChallengeIds[0]}`;
   return (
     <main id="main" className="home-page">
       <div className={styles.discovery}>
@@ -37,6 +43,32 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         </div>
         <ProblemChooser locale={locale} />
       </div>
+      <section className={styles.spotlight} aria-labelledby="typing-spotlight-title">
+        <div className={styles.spotlightCopy}>
+          <h2 id="typing-spotlight-title">{t('homeDiscovery.typing.title')}</h2>
+          <p>{t('homeDiscovery.typing.description')}</p>
+          <div className={styles.spotlightActions}>
+            <PolicyLink href={typingHref} prefetch={false} className="button button-primary">
+              {t('homeDiscovery.typing.start')}
+              <ArrowRight aria-hidden="true" />
+            </PolicyLink>
+            <PolicyLink
+              href={`${typingHref}#${typingLeaderboardAnchor}`}
+              prefetch={false}
+              className="button button-outline"
+            >
+              <ListOrdered aria-hidden="true" />
+              {t('homeDiscovery.typing.ranking')}
+            </PolicyLink>
+          </div>
+        </div>
+        <div className={styles.spotlightArt} aria-hidden="true">
+          <div className={styles.spotlightTimer}>
+            <Timer size={22} /> 1:00
+          </div>
+          <ToolArtwork id="B01" category="keyboard" />
+        </div>
+      </section>
       <nav className="category-rail" aria-label={t('interface.chooseDevice')}>
         {categories.map((category) => (
           <PolicyLink

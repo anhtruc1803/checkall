@@ -41,6 +41,7 @@ export const TypingCompetition = memo(function TypingCompetition({
   const [savedTime, setSavedTime] = useState('');
   const [saveError, setSaveError] = useState(false);
   const [layout, setLayout] = useState<ImageLayout>('landscape');
+  const [showPublish, setShowPublish] = useState(false);
   const [exportStatus, setExportStatus] = useState<'idle' | 'working' | 'error'>('idle');
   const [publishStatus, setPublishStatus] = useState<
     LeaderboardError | 'working' | 'published' | null
@@ -53,6 +54,7 @@ export const TypingCompetition = memo(function TypingCompetition({
   };
   const saved = current !== null && current.time === savedTime;
   const published = publishStatus === 'published' || publishStatus === 'alreadySubmitted';
+  const canPublish = publicEnabled && !!ticket && !!current && current.correct > 0;
   const ranking = rankTypingAttempts(
     summaries.flatMap(({ toolId, competition, time }) =>
       toolId === 'B06' && competition?.challenge === challenge && Number.isFinite(Date.parse(time))
@@ -162,6 +164,27 @@ export const TypingCompetition = memo(function TypingCompetition({
       </div>
       {current && (
         <div className={styles.actions}>
+          <div className={styles.resultButtons}>
+            <Button
+              variant="outline"
+              onClick={() => void download(current)}
+              disabled={exportStatus === 'working'}
+            >
+              <Download aria-hidden="true" />
+              {t('competition.download')}
+            </Button>
+            {canPublish && (
+              <Button
+                aria-expanded={showPublish}
+                aria-controls={showPublish ? 'typing-publish-form' : undefined}
+                disabled={publishStatus === 'working'}
+                onClick={() => setShowPublish((shown) => !shown)}
+              >
+                <Send aria-hidden="true" />
+                {t('competition.public.openPublish')}
+              </Button>
+            )}
+          </div>
           <label className={styles.field}>
             {t('competition.nickname')}
             <input
@@ -187,17 +210,15 @@ export const TypingCompetition = memo(function TypingCompetition({
               {saved ? <Check aria-hidden="true" /> : <Save aria-hidden="true" />}
               {t(saved ? 'competition.saved' : 'competition.save')}
             </Button>
-            <Button
-              variant="outline"
-              onClick={() => void download(current)}
-              disabled={exportStatus === 'working'}
-            >
-              <Download aria-hidden="true" />
-              {t('competition.download')}
-            </Button>
           </div>
-          {publicEnabled && (
+          {publicEnabled && !canPublish && (
+            <p className="small">
+              {t(ticket ? 'competition.public.zeroScore' : 'competition.public.privateAttempt')}
+            </p>
+          )}
+          {canPublish && showPublish && (
             <form
+              id="typing-publish-form"
               className={styles.publicSubmit}
               method="post"
               onSubmit={(event) => {
@@ -205,43 +226,35 @@ export const TypingCompetition = memo(function TypingCompetition({
                 void publishCurrent();
               }}
             >
-              {ticket && current.correct > 0 && (
-                <div className={styles.submitFields}>
-                  {!published && (
-                    <label className={styles.field}>
-                      {t('competition.public.email')}
-                      <input
-                        type="email"
-                        autoComplete="email"
-                        maxLength={254}
-                        value={email}
-                        disabled={publishStatus === 'working'}
-                        required
-                        aria-describedby="typing-publish-help"
-                        onChange={(event) => setEmail(event.target.value)}
-                      />
-                    </label>
-                  )}
-                  <Button
-                    type="submit"
-                    disabled={
-                      !current.nickname || !email.trim() || published || publishStatus === 'working'
-                    }
-                    aria-describedby="typing-publish-help"
-                  >
-                    {published ? <Check aria-hidden="true" /> : <Send aria-hidden="true" />}
-                    {t(published ? 'competition.public.published' : 'competition.public.publish')}
-                  </Button>
-                </div>
-              )}
-              <p id="typing-publish-help" className="small">
-                {t(
-                  !ticket
-                    ? 'competition.public.privateAttempt'
-                    : current.correct === 0
-                      ? 'competition.public.zeroScore'
-                      : 'competition.public.publishHelp',
+              <div className={styles.submitFields}>
+                {!published && (
+                  <label className={styles.field}>
+                    {t('competition.public.email')}
+                    <input
+                      type="email"
+                      autoComplete="email"
+                      maxLength={254}
+                      value={email}
+                      disabled={publishStatus === 'working'}
+                      required
+                      aria-describedby="typing-publish-help"
+                      onChange={(event) => setEmail(event.target.value)}
+                    />
+                  </label>
                 )}
+                <Button
+                  type="submit"
+                  disabled={
+                    !current.nickname || !email.trim() || published || publishStatus === 'working'
+                  }
+                  aria-describedby="typing-publish-help"
+                >
+                  {published ? <Check aria-hidden="true" /> : <Send aria-hidden="true" />}
+                  {t(published ? 'competition.public.published' : 'competition.public.publish')}
+                </Button>
+              </div>
+              <p id="typing-publish-help" className="small">
+                {t('competition.public.publishHelp')}
               </p>
               <p role="status" className={publishStatus ? 'small' : 'sr-only'}>
                 {publishStatus === 'working' || publishStatus === 'published'

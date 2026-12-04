@@ -133,6 +133,68 @@
 .catalogLink svg {
   flex-shrink: 0;
 }
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 0.52fr);
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  margin-block-end: var(--space-lg);
+  padding: clamp(var(--space-md), 3vw, var(--space-xl));
+  border: 1px solid var(--color-result-edge);
+  border-inline-start: 4px solid var(--color-violet);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(112deg, var(--color-result-surface), var(--color-surface));
+}
+.spotlight h2 {
+  font-size: var(--text-section);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.spotlightCopy p {
+  margin-block-start: var(--space-sm);
+  font-size: var(--text-lead);
+}
+.spotlightActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-block-start: var(--space-md);
+}
+.spotlightActions a {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.spotlightActions svg,
+.spotlightTimer svg {
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+.spotlightArt {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--color-workbench-inset);
+  color: var(--color-violet);
+}
+.spotlightTimer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font: 650 clamp(1.5rem, 3vw, 2.5rem) / 1.1 var(--font-mono);
+}
+.spotlightArt > [data-tool-art] {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
 .context {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -171,5 +233,20 @@
 @media (max-width: 480px) {
   .context :global(.home-device-summary .device-list) {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spotlightArt {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr);
+    justify-items: center;
+    padding: var(--space-sm);
+  }
+}
+@media (max-width: 360px) {
+  .spotlightArt {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

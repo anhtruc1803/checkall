@@ -24,11 +24,33 @@ html[data-theme='light'] {
   color-scheme: light;
 }
 body {
-  background: var(--color-bg);
+  --backdrop-grid-step: 2rem;
+  background-color: var(--color-bg);
+  background-image:
+    linear-gradient(180deg, transparent 13%, var(--color-bg) 100%),
+    repeating-linear-gradient(
+      90deg,
+      var(--color-backdrop-grid) 0 1px,
+      transparent 1px var(--backdrop-grid-step)
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--color-backdrop-grid) 0 1px,
+      transparent 1px var(--backdrop-grid-step)
+    ),
+    radial-gradient(ellipse 39rem 30rem at 100% 0%, var(--color-backdrop-violet), transparent 76%),
+    radial-gradient(ellipse 34rem 28rem at 0% 24%, var(--color-backdrop-teal), transparent 76%);
+  background-size: 100% clamp(36rem, 100vh, 56rem);
+  background-repeat: no-repeat;
   color: var(--color-ink);
   font-family: var(--font-body);
   line-height: 1.6;
   font-size: var(--text-body);
+}
+@media (forced-colors: active) {
+  body {
+    background-image: none;
+  }
 }
 h1,
 h2,

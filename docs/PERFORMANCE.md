@@ -1,5 +1,18 @@
 # Hiệu năng và kết quả đo
 
+## Trang chủ và Thi gõ — đo bản local, 04/12/2026
+
+So sánh nền `0e1779a` với bản mẫu giao diện trên cùng máy Windows qua HTTPS loopback. Lighthouse mobile chạy sau khi các bài kiểm thử dừng, profile Chromium mới cho mỗi lượt, ba lượt mỗi trang ở mỗi bản, tổng 24 lượt sạch. SQLite thử bật ở cả hai bản và xác minh API bảng hạng trên trang đề thi. Lượt HTTP ban đầu có script Kaspersky, còn lượt thăm dò HTTPS chạy đồng thời với E2E. Hai đợt thăm dò không nằm trong bảng median. Bản trước và bản mới đo tuần tự. Số liệu này dùng cho bản duyệt local.
+
+| Trang | Performance trước → sau | TBT trước → sau (ms) | FCP/LCP sau (ms) | CLS sau |
+| --- | ---: | ---: | ---: | ---: |
+| Trang chủ VI | 77 → 86 | 930 → 518 | 1.523 | 0 |
+| Trang chủ EN | 92 → 88 | 316 → 465 | 1.521 | 0 |
+| Thi gõ VI | 95 → 83 | 203 → 643 | 1.364 | 0,0153 |
+| Thi gõ EN | 96 → 96 | 168 → 205 | 1.364 | 0,0011 |
+
+Median Accessibility và Best Practices đều 100. JavaScript truyền tăng 339 byte ở trang chủ và 792 byte ở Thi gõ. Bản mới đo 0 byte ảnh tải ngoài HTML/CSS. TBT biến động mạnh ở cả hai bản. Ví dụ, Thi gõ VI có một lượt bản trước lên 3.883 ms, trong khi ba lượt bản mới nằm trong khoảng 416–891 ms. Mức 90 chưa đạt trên ba trong bốn trang của bộ local. Báo cáo từng lượt lưu tại `artifacts/performance/typing-design-before/` và `artifacts/performance/typing-design-final/`. Đo lại trên CI Linux ở bước chuẩn bị phát hành để xác nhận kết quả.
+
 ## Bảng xếp hạng Thi gõ theo tuần — Lighthouse trước chuyển, 04/12/2026
 
 So sánh bản production `2c28b1f` và ứng viên `25d2920` trên cùng runner Linux. Ba lượt mobile cho mỗi trang ở mỗi bản, tổng **36 lượt**. Mỗi lượt dùng profile Chromium mới, không có extension hay script bên ngoài. Cả hai bản bật SQLite và API bảng xếp hạng. Tất cả 24 lượt ở trang đề thi đều xác minh đã tải bảng hạng. Số liệu dưới đây là median lab trước triển khai. [Báo cáo Lighthouse gốc](https://github.com/anhtruc1803/checkall/actions/runs/47261950453)

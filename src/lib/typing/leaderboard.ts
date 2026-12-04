@@ -1,4 +1,5 @@
 export const leaderboardPath = '/api/typing/leaderboard';
+export const typingLeaderboardAnchor = 'typing-public-ranking';
 export const leaderboardPageSize = 25;
 
 export type PublicTypingEntry = {
