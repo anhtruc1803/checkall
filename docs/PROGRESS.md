@@ -1,5 +1,13 @@
 # Tiến độ Device Lab
 
+## Đã phát hành bảng xếp hạng Thi gõ theo tuần — 04/12/2026
+
+a.ap.vn đang phục vụ `25d2920`. Người thi dùng biệt danh và email để gửi điểm. Mỗi email giữ điểm tốt nhất theo đề trong tuần. API công khai chỉ trả bảng tuần đang mở và luôn bỏ trường email. Quản trị riêng có thể đọc email, chốt tuần, mở tuần mới và xóa dữ liệu đã chốt theo tuần hoặc tháng. Xác minh cả hai khổ PNG tải được trên HTTPS ngay sau lượt thi mà chưa cần nhập email. Giữ đủ 52 công cụ, 104 trang VI/EN và sitemap 126 URL. [Thi gõ VI](https://a.ap.vn/vi/keyboard/vietnamese-typing?challenge=morning-v1) · [Quản trị VI](https://a.ap.vn/vi/admin/typing-leaderboard)
+
+CI Linux trên ứng viên đạt lint, typecheck, quét secret, 602 unit/tích hợp và 582 E2E. Sáu bài Permissions Policy bỏ qua theo khả năng trình duyệt. Docker smoke xác minh giữ điểm qua restart và recreate, chốt tuần và xóa kỳ trên volume thử. Lighthouse mobile trước chuyển đạt 99–100 qua 36 lượt sạch, cả bốn trang đề thi đạt 100. [CI](https://github.com/anhtruc1803/checkall/actions/runs/47261950372) · [Lighthouse](https://github.com/anhtruc1803/checkall/actions/runs/47261950453)
+
+Đã diễn tập chuyển schema trên bản sao, lưu backup trước khi chuyển và giữ nguyên một kết quả cũ trong kho tuần lưu trữ. Production SQLite trả `PRAGMA quick_check=ok`. Container healthy, Node không công khai cổng và Nginx qua kiểm tra cấu hình. Luồng chốt/xóa chạy trên dữ liệu thử. Kiểm tra production gồm quyền truy cập, API bảng hạng, PNG, VI/EN và bản ghi lưu trữ. [Chi tiết triển khai](DEPLOYMENT.md#đã-phát-hành-bảng-xếp-hạng-thi-gõ-theo-tuần--04122026)
+
 ## Bảng xếp hạng Thi gõ theo tuần — bản local, 04/12/2026
 
 Sau lượt thi 60 giây, người chơi điền biệt danh và email để gửi điểm. Mỗi email được chuẩn hóa về chữ thường và có một điểm tốt nhất theo từng đề, từng tuần. Tiêu chí là WPM rồi đến độ chính xác. Điểm bằng nhau giữ lượt cũ. Bảng công khai chỉ lấy tuần đang mở và API công khai không trả email. Hai khổ PNG vẫn tải ngay từ kết quả trên máy, kể cả trước khi gửi điểm. Giữ 52 công cụ và VI/EN.

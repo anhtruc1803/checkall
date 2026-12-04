@@ -1,5 +1,11 @@
 # Kiểm thử
 
+## Nghiệm thu phát hành bảng Thi gõ theo tuần — 04/12/2026
+
+Commit `25d2920` chạy trên Linux với image Playwright đã pin. Lint, typecheck, quét secret, build 136 mục và 602/602 unit/tích hợp trên 48 file đều đạt. Playwright có 582 bài đạt, sáu bài Permissions Policy bỏ qua theo hỗ trợ của từng trình duyệt. Chromium, Firefox, WebKit và Chromium mobile xác minh luồng thi thật 60 giây, email chỉ có trong quản trị, tải PNG và 104 trang VI/EN. Hồi quy API và SQLite xác minh cùng email giữ điểm tốt nhất theo đề và tuần, vé kỳ cũ bị từ chối, xóa tháng theo giờ Việt Nam và tuần đang mở được bảo vệ. [Log CI và artifact](https://github.com/anhtruc1803/checkall/actions/runs/47261950372)
+
+Docker smoke trên runner xác minh app healthy, Node nội bộ, Nginx, khởi động lại, shutdown, lưu điểm sau thay container, admin xem email, chốt tuần và xóa kết quả đã chốt. Ứng viên VPS kiểm thử riêng với dữ liệu mẫu rồi diễn tập nâng schema trên bản sao dữ liệu production. Sau chuyển, origin kiểm tra tính toàn vẹn và đối chiếu bản ghi đã lưu trữ. Kiểm tra HTTPS công khai xác minh VI/EN, guest bị chặn ở API quản trị và tải hai kích thước PNG mà chưa gửi điểm. Tất cả thao tác xóa kiểm thử đều dùng dữ liệu cô lập.
+
 ## Bảng xếp hạng Thi gõ theo tuần — local, 04/12/2026
 
 1. Mở [Thi gõ VI](http://127.0.0.1:3100/vi/keyboard/vietnamese-typing?challenge=morning-v1) hoặc [Thi gõ EN](http://127.0.0.1:3100/en/keyboard/vietnamese-typing?challenge=morning-v1). Bấm **Bắt đầu lượt công khai**, gõ một phần đề và chờ hết 60 giây. Thử tải PNG ngay, sau đó điền biệt danh và email thử rồi bấm **Gửi kết quả công khai**. Không dùng email thật khi thử.

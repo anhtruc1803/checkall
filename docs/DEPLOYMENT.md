@@ -1,5 +1,13 @@
 # Triển khai và vận hành
 
+## Đã phát hành bảng xếp hạng Thi gõ theo tuần — 04/12/2026
+
+a.ap.vn phục vụ `25d2920a8c1bc604926f21daaf3b2aab76a84103`, image `device-lab:typing-weekly-25d2920-20261204` có ID `sha256:f1a71f02146c95e9bdbc0e3d9b052cf7674fa1b70a73c42e72229c27daadb4bb`. SHA256 của archive source là `855486da8d8bcc7d182fc3969547f751fdad3083509c663cef037e1ad5f65c4a`. CI Linux đạt 602 unit/tích hợp, 582 E2E và Docker smoke. Đã đối chiếu 36 lượt Lighthouse sạch trước chuyển, median mobile 99–100. Ứng viên VPS dùng container và volume riêng để thử restart, đăng nhập, email, ẩn điểm, chốt tuần, xóa kỳ và diễn tập nâng SQLite. [Commit](https://github.com/anhtruc1803/checkall/commit/25d2920a8c1bc604926f21daaf3b2aab76a84103) · [CI](https://github.com/anhtruc1803/checkall/actions/runs/47261950372) · [Lighthouse](PERFORMANCE.md#bảng-xếp-hạng-thi-gõ-theo-tuần--lighthouse-trước-chuyển-04122026)
+
+Khi chuyển, đã dừng tiến trình ghi cũ, sao lưu SQLite rồi khởi động bản mới với `TYPING_LEADERBOARD_DB=/var/lib/device-lab/typing-weekly-25d2920.sqlite` trong volume hiện có. Bản mới tự nâng schema, đưa một kết quả cũ vào tuần lưu trữ và giữ thứ tự, nội dung lẫn trạng thái ẩn. Đã so sánh tất cả trường cũ giữa nguồn và kho lưu trữ, kiểm tra `PRAGMA quick_check` và xác nhận có đúng một tuần đang mở. Bản cũ giữ file SQLite riêng, Nginx giữ cấu hình khôi phục ở `shared/nginx.conf.before-typing-weekly-25d2920`. File `backups/typing-weekly-25d2920/pre-cutover.sqlite` thuộc `root:root` với quyền `600` trên VPS. Khi khôi phục ở thời điểm về sau, giữ file SQLite của release mới để đối chiếu những điểm phát sinh sau chuyển.
+
+Kiểm tra HTTPS xác minh trang quản trị VI/EN yêu cầu đăng nhập, cookie có `Secure`, `HttpOnly` và `SameSite=Strict`, API công khai không trả email, API quản trị vô danh trả 401 và phản hồi bảng hạng có `no-store`. Guest tải đúng PNG 1200 × 630 và 1080 × 1080 sau một lượt thử trong trình duyệt mà chưa gửi email. Origin kiểm tra 52 công cụ, 104 trang VI/EN và sitemap 126 URL. App healthy, cổng Node nội bộ và log ứng dụng, Nginx ghi 0 dòng lỗi trong lượt xác minh. Không chốt hoặc xóa kỳ trên dữ liệu production trong đợt kiểm thử.
+
 ## Bảng xếp hạng Thi gõ theo tuần — bản local, 04/12/2026
 
 Ứng viên dùng lại `TYPING_LEADERBOARD_DB` và `TYPING_LEADERBOARD_ADMIN_KEY`. Khi mở SQLite lần đầu, schema tuần được nâng trong một transaction. Các lượt đã lưu trước đó chuyển vào tuần lưu trữ riêng và giữ trạng thái ẩn. Tuần đang mở khởi tạo trống. Vé bắt đầu mới được gắn mã tuần để từ chối gửi sau khi chốt.

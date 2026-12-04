@@ -1,5 +1,20 @@
 # Hiệu năng và kết quả đo
 
+## Bảng xếp hạng Thi gõ theo tuần — Lighthouse trước chuyển, 04/12/2026
+
+So sánh bản production `2c28b1f` và ứng viên `25d2920` trên cùng runner Linux. Ba lượt mobile cho mỗi trang ở mỗi bản, tổng **36 lượt**. Mỗi lượt dùng profile Chromium mới, không có extension hay script bên ngoài. Cả hai bản bật SQLite và API bảng xếp hạng. Tất cả 24 lượt ở trang đề thi đều xác minh đã tải bảng hạng. Số liệu dưới đây là median lab trước triển khai. [Báo cáo Lighthouse gốc](https://github.com/anhtruc1803/checkall/actions/runs/47261950453)
+
+| Trang | Performance trước → sau | LCP trước → sau (ms) | TBT sau (ms) | CLS sau |
+| --- | ---: | ---: | ---: | ---: |
+| Trang chủ VI | 100 → 99 | 1.212 → 1.212 | 110,2 | 0,0156 |
+| Trang chủ EN | 100 → 100 | 1.210 → 1.211 | 53,0 | 0,0007 |
+| Buổi sáng trong ngõ VI | 91 → 100 | 3.528 → 1.061 | 55,0 | 0,0153 |
+| Buổi sáng trong ngõ EN | 91 → 100 | 3.520 → 1.061 | 51,5 | 0,0007 |
+| Khảo sát ven sông VI | 91 → 100 | 3.528 → 1.060 | 53,5 | 0,0153 |
+| Khảo sát ven sông EN | 91 → 100 | 3.505 → 1.060 | 51,5 | 0,0007 |
+
+Median FCP ứng viên 1.060–1.212 ms. JavaScript của trang chủ là 204.021 byte, tăng 5 byte. JavaScript của bốn trang đề thi là 229.567 byte, tăng 346 byte mỗi trang. Font truyền 75.995–110.425 byte, ảnh 0 byte trong các lượt đo. Median Accessibility, Best Practices và SEO của ứng viên đều 100. TBT của trang chủ VI tăng từ khoảng 52 lên 110 ms trong bộ đo này.
+
 ## Tên miền mới a.ap.vn — 23/11/2026
 
 Source **6c8252b3a53574cd9283101f0a95219fb3b85a41**, giữ nguyên 48 công cụ và mã ứng dụng. [Trước chuyển](https://github.com/anhtruc1803/checkall/actions/runs/45101257370): 60 mẫu sạch/20 trang ×3, median mobile **98–100**. [Public mới](https://github.com/anhtruc1803/checkall/actions/runs/45105593936): 60 mẫu sạch/20 trang ×3, median **97–99**. Tất cả mẫu đối chiếu đúng source/path/pageVerified, không có external script/injection. Chromium mới mỗi lượt, extension tắt; đo public sau khi smoke kết thúc.
