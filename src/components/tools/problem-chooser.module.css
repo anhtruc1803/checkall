@@ -10,7 +10,7 @@
 }
 .root h2 {
   margin: 0 0 8px;
-  font-size: 1.25rem;
+  font-size: var(--text-section);
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
@@ -62,7 +62,8 @@
   padding: 6px 9px;
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-sm);
-  font-size: var(--text-small);
+  font-size: var(--text-control);
+  font-weight: 560;
   line-height: 1.35;
   white-space: normal;
   overflow-wrap: anywhere;
@@ -80,6 +81,11 @@
 .link:focus-visible {
   border-color: var(--category-color);
   color: var(--color-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .link {
+    transition: border-color var(--dur-fast);
+  }
 }
 .note {
   margin-top: 4px;

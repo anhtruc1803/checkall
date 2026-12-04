@@ -1,5 +1,11 @@
 # Triển khai và vận hành
 
+## Bảng xếp hạng Thi gõ theo tuần — bản local, 04/12/2026
+
+Ứng viên dùng lại `TYPING_LEADERBOARD_DB` và `TYPING_LEADERBOARD_ADMIN_KEY`. Khi mở SQLite lần đầu, schema tuần được nâng trong một transaction. Các lượt đã lưu trước đó chuyển vào tuần lưu trữ riêng và giữ trạng thái ẩn. Tuần đang mở khởi tạo trống. Vé bắt đầu mới được gắn mã tuần để từ chối gửi sau khi chốt.
+
+Email nằm trong SQLite và chỉ được đọc qua API quản trị có phiên hợp lệ. Giới hạn quyền truy cập file dữ liệu và các bản sao lưu như với dữ liệu liên hệ. Xóa theo tuần hoặc tháng tác động bản ghi trong cơ sở dữ liệu đang chạy. Các bản sao lưu riêng có vòng đời độc lập. Khi có yêu cầu phát hành, sao lưu SQLite trước khi nâng schema và xác minh khả năng khôi phục trên một bản sao. Bản local chưa được triển khai lên máy chủ.
+
 ## Bảng xếp hạng Thi gõ công khai — 27/11/2026
 
 a.ap.vn phục vụ commit `2c28b1f036ccd351a795a89ac7216362cd20ab1c` từ `main`. Cả hai đề `morning-v1` và `riverside-v1` có bảng hạng VI/EN cho người xem. Trang quản trị riêng cần mã do máy chủ xác thực, sử dụng phiên ký số 2 giờ và có quyền ẩn kết quả. Bản phát hành giữ đủ 52 công cụ và tải ảnh kết quả 1200 × 630, 1080 × 1080. [Commit phát hành](https://github.com/anhtruc1803/checkall/commit/2c28b1f036ccd351a795a89ac7216362cd20ab1c)

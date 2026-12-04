@@ -16,7 +16,7 @@
 }
 .text-input-field label {
   color: var(--color-ink);
-  font-size: 1rem;
+  font-size: var(--text-control);
 }
 .text-options {
   margin-block: 20px 12px;

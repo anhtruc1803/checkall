@@ -1,5 +1,6 @@
 import { spawn, execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, open, rm, rmdir } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -40,7 +41,8 @@ async function audit(baseUrl, label, source, expectLeaderboard = false) {
 async function measure(directory, label) {
   const cwd = resolve(directory);
   const expectLeaderboard =
-    label === 'ui-after' && process.env.PERFORMANCE_TYPING_LEADERBOARD === 'true';
+    process.env.PERFORMANCE_TYPING_LEADERBOARD === 'true' &&
+    (label === 'ui-after' || existsSync(join(cwd, 'src/app/api/typing/leaderboard/route.ts')));
   const databaseDirectory = expectLeaderboard
     ? await mkdtemp(join(tmpdir(), 'device-lab-lighthouse-db-'))
     : null;
@@ -80,7 +82,7 @@ async function measure(directory, label) {
         'http://127.0.0.1:3000/api/typing/leaderboard?challenge=morning-v1',
       );
       if (!response.ok || (await response.json()).enabled !== true)
-        throw new Error('The candidate leaderboard must be enabled during measurement.');
+        throw new Error(`The ${label} leaderboard must be enabled during measurement.`);
     }
     await audit('http://127.0.0.1:3000', label, source, expectLeaderboard);
   } finally {

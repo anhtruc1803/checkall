@@ -58,4 +58,6 @@ wait_healthy "$new_app_id"
 "${compose[@]}" restart nginx
 node scripts/smoke-typing-leaderboard.mjs http://127.0.0.1:8080 verify-hidden "$result_id"
 "${compose[@]}" exec -T app node -e 'const db = new (require("node:sqlite").DatabaseSync)(process.env.TYPING_LEADERBOARD_DB, { readOnly: true }); require("node:assert/strict").equal(db.prepare("SELECT hidden FROM typing_results WHERE id = ?").get(process.argv[1])?.hidden, 1)' "$result_id"
-echo 'Docker smoke passed: build, health, proxy, locales, private Node port, shutdown, and SQLite persistence across restart and recreate.'
+node scripts/smoke-typing-leaderboard.mjs http://127.0.0.1:8080 weekly
+"${compose[@]}" exec -T app node -e 'const db = new (require("node:sqlite").DatabaseSync)(process.env.TYPING_LEADERBOARD_DB, { readOnly: true }); require("node:assert/strict").equal(db.prepare("SELECT 1 FROM typing_results WHERE id = ?").get(process.argv[1]), undefined)' "$result_id"
+echo 'Docker smoke passed: build, health, proxy, locales, private Node port, shutdown, SQLite persistence, and weekly retention.'

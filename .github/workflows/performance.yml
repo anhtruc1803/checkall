@@ -24,7 +24,7 @@ on:
         description: Route VI/EN cần đo, phân cách bằng dấu phẩy (để trống dùng sáu trang mặc định)
         required: false
       typing_leaderboard:
-        description: Bật bảng hạng công khai cho ứng viên local khi đo chế độ Thi gõ
+        description: Bật bảng hạng công khai khi đo chế độ Thi gõ cho các bản có hỗ trợ
         type: boolean
         default: false
 permissions:

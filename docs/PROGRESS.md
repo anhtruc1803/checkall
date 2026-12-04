@@ -1,5 +1,39 @@
 # Tiến độ Device Lab
 
+## Bảng xếp hạng Thi gõ theo tuần — bản local, 04/12/2026
+
+Sau lượt thi 60 giây, người chơi điền biệt danh và email để gửi điểm. Mỗi email được chuẩn hóa về chữ thường và có một điểm tốt nhất theo từng đề, từng tuần. Tiêu chí là WPM rồi đến độ chính xác. Điểm bằng nhau giữ lượt cũ. Bảng công khai chỉ lấy tuần đang mở và API công khai không trả email. Hai khổ PNG vẫn tải ngay từ kết quả trên máy, kể cả trước khi gửi điểm. Giữ 52 công cụ và VI/EN.
+
+Trang quản trị riêng dùng phiên ký số hiện có. Quản trị viên xem email, đổi đề, chọn tuần đã chốt và dùng **Chốt tuần và mở tuần mới** để chuyển tất cả đề sang kỳ mới. Vé thuộc kỳ đã chốt không thể gửi vào kỳ mới. Hai nút xóa chỉ tác động kết quả thuộc tuần đã chốt. Xóa theo tuần áp dụng toàn tuần, còn xóa theo tháng dựa vào thời điểm gửi theo giờ Việt Nam. Cả hai yêu cầu xác nhận và xóa kèm email. Dữ liệu trước khi có email được chuyển vào kỳ lưu trữ khi SQLite nâng schema.
+
+File chính gồm `src/lib/typing/server/leaderboard-store.ts`, `leaderboard-http.ts`, hai Route Handler bảng hạng, `typing-competition.tsx`, `typing-admin.tsx`, `typing-public-ranking.tsx`, các bản dịch VI/EN, bài kiểm thử SQLite/Playwright và script smoke Docker đã cập nhật dữ liệu thử. Bản duyệt dùng file SQLite riêng ở `artifacts/typing-weekly-review/preview.sqlite`. API xác thực phiên quản trị ở mỗi lần đọc email hoặc thay đổi dữ liệu. Email dùng để liên hệ và gộp điểm, chưa xác minh sở hữu hộp thư.
+
+`pnpm build`, `pnpm typecheck`, `pnpm lint` và quét secret đạt. Nhóm quy tắc thi gõ, API/SQLite và i18n đạt 18/18. Playwright đạt 52 bài ở lượt chính và 4/4 bài quản trị ở lượt chạy lại sau khi sửa cách định vị ô chọn theo tên truy cập. Cả Chromium, Firefox, WebKit và Chromium mobile đều xác minh luồng gửi thật sau 60 giây, quyền xem email, tải PNG, hồi quy luyện gõ và 104 trang công cụ VI/EN. HTTP smoke đạt healthcheck và 60 tuyến.
+
+Đã thao tác chốt và xóa theo tuần, tháng trên Chromium với API thật và SQLite thử riêng. Sau thao tác, truy vấn độc lập xác nhận còn một tuần mở, hai kỳ lưu trữ trống, 0 dòng điểm và `PRAGMA quick_check` trả `ok`. Review mở tại `127.0.0.1:3100`. Chưa push hoặc triển khai. Chờ người dùng duyệt luồng và giao diện local.
+
+## Tinh chỉnh cỡ chữ và tương tác — bản local, 04/12/2026
+
+Đã tăng chữ menu desktop từ 16 lên 18 px, tên thẻ từ 18 lên 20 px, mô tả thẻ từ 16 lên 17 px và đoạn gõ trên desktop từ 20 lên 22 px. Trang chủ làm rõ tìm kiếm và chọn theo vấn đề. Trang công cụ thu gọn khoảng đệm phía trên và cho mô tả chiếm toàn chiều rộng trên điện thoại. Nút và thẻ phản hồi bằng màu nền, viền và chuyển động nhẹ khi tương tác. Chế độ giảm chuyển động của hệ điều hành tắt các hiệu ứng dịch chuyển.
+
+File chính gồm `tokens.css`, `src/app/interface.css`, các stylesheet của Header, trang chủ, thẻ, Workbench, Thi gõ và Tiện ích, cùng nội dung trong `src/messages/{vi,en}.json`. Đã cập nhật quy chuẩn trong `design.md` và kiểm tra cỡ chữ danh mục trong `tests/e2e/utility-catalog.spec.ts`. Giữ 52 công cụ và các luồng luyện, thi gõ VI/EN.
+
+`pnpm build`, `pnpm lint` và `pnpm typecheck` đạt. `pnpm exec vitest run tests/i18n.test.ts tests/phase2-registry.test.ts tests/utilities-registry.test.ts --maxWorkers 1` đạt 16/16. `node scripts/smoke-http.mjs http://127.0.0.1:3100` đạt healthcheck và 60 tuyến VI/EN. Đã chụp tám góc nhìn trước và sau trên màn hình 375 px và 1440 px, kiểm tra hiệu ứng thẻ, focus bàn phím và chế độ giảm chuyển động.
+
+Lượt E2E đầu có hai bài danh mục còn đối chiếu kích thước chữ cũ và một bài axe trên mobile bắt được tương phản thấp trong lúc đổi Dark/Light. Đã cập nhật cỡ chữ mong đợi lên 20/17 px. Màu chữ và nền đổi ngay cùng lúc, còn hiệu ứng CSS áp dụng cho viền và dịch chuyển nhẹ.
+
+Lượt E2E cuối đạt **100/100**, mỗi cấu hình 25 bài trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Không bỏ qua bài nào và không có bài chập chờn. Phạm vi gồm 104 tuyến công cụ VI/EN, tìm kiếm, menu, điều hướng bàn phím, Dark/Light, axe, bố cục 320 px, cỡ chữ 200% và luồng luyện/thi gõ.
+
+Bản production build phục vụ local tại [127.0.0.1:3100](http://127.0.0.1:3100/vi) để người dùng xem. Chưa đo Lighthouse cho bản này hoặc phát hành lên a.ap.vn.
+
+## Bảo trì VPS a.ap.vn — 27/11/2026
+
+Dọn cache build Docker trên builder `default` bằng `docker buildx prune --builder default --force --filter 'until=24h' --max-used-space 3gb` và gói tải về bằng `apt-get clean`. Lượt đầu với bộ lọc bổ sung `private=true` và `inuse=false` không chọn được bản ghi. Lượt sau Docker báo xóa 8,179 GB cache theo số liệu BuildKit, còn `df -B1 /` xác nhận dung lượng trống thực tăng từ 4,49 lên 8,01 GB, mức sử dụng ổ giảm từ 80% xuống 63%. Gói tải về của APT giảm khoảng 104 MB.
+
+Xác minh nguyên vẹn image đang chạy và các image khôi phục, symlink release `2c28b1f`, thời điểm khởi động của Node và Nginx, cấu hình Nginx và volume SQLite. `PRAGMA quick_check` trả `ok`. App healthy, cổng Node nội bộ, Nginx kiểm tra cấu hình thành công và HTTPS xác minh 52 công cụ, 104 trang VI/EN cùng sitemap 126 URL. Sau bảo trì, RAM khả dụng khoảng 1.172 MiB và CPU idle 98–99% tại lượt lấy mẫu `vmstat 1 5`.
+
+Đo bảy lượt cho mỗi URL trước và sau, từ VPS gọi origin trực tiếp và gọi a.ap.vn qua proxy. Toàn bộ 168 yêu cầu trả HTTP 200. Đường công khai dùng HTTP/2 và Brotli, JS có tên băm dùng cache dài hạn, API và trang quản trị giữ `no-store`. Median TTFB công khai của trang chủ VI là 60,9 → 52,2 ms, đề Thi gõ VI là 52,7 → 50,3 ms, Tiện ích EN là 52,2 → 53,0 ms. Các tuyến dao động theo hai chiều, lượt đo chưa xác nhận cải thiện đồng đều về tốc độ tải giao diện. Log từ khi release hoạt động có 37 phản hồi 503 trong cùng một phút từ một client bị giới hạn điều hướng, trước đợt bảo trì. Các lượt đo đều đạt và log ứng dụng ghi 0 lỗi trong khoảng kiểm tra.
+
 ## Đã phát hành bảng xếp hạng Thi gõ công khai — 27/11/2026
 
 a.ap.vn đã chuyển sang `2c28b1f`. Hai đề có bảng hạng VI/EN, điểm chỉ lên bảng sau khi người thi bấm gửi, tải được hai khổ PNG. Trang quản trị nằm riêng, mở bằng mã production và không xuất hiện trong điều hướng công khai hay sitemap. Đã xác minh đủ 52 công cụ và 104 trang công cụ. [Thi gõ VI](https://a.ap.vn/vi/keyboard/vietnamese-typing?challenge=morning-v1) · [Thi gõ EN](https://a.ap.vn/en/keyboard/vietnamese-typing?challenge=morning-v1)

@@ -4,18 +4,20 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import type { TypingChallengeId } from '@/lib/typing/competition';
 import type { PublicTypingEntry } from '@/lib/typing/leaderboard';
-import type { useTypingLeaderboard } from './leaderboard-client';
+import type { TypingRanking } from './leaderboard-client';
 import styles from './competition.module.css';
 
-export function TypingPublicRanking({
+export function TypingPublicRanking<Entry extends PublicTypingEntry>({
   challenge,
   leaderboard: { board, pending, page, changePage, refresh },
   renderAction,
+  renderDetails,
   refreshButtonRef,
 }: {
   challenge: TypingChallengeId;
-  leaderboard: ReturnType<typeof useTypingLeaderboard>;
-  renderAction?: (entry: PublicTypingEntry) => ReactNode;
+  leaderboard: TypingRanking<Entry>;
+  renderAction?: (entry: Entry) => ReactNode;
+  renderDetails?: (entry: Entry) => ReactNode;
   refreshButtonRef?: Ref<HTMLButtonElement>;
 }) {
   const t = useTranslations('typing.competition');
@@ -36,6 +38,16 @@ export function TypingPublicRanking({
             {t('public.heading')}
           </h2>
           <p>{t('public.scope', { challenge: t(`challenges.${challenge}`) })}</p>
+          {board?.enabled && (
+            <p>
+              {t('public.weekSince', {
+                date: format.dateTime(new Date(board.week.openedAt), {
+                  dateStyle: 'medium',
+                  timeZone: 'Asia/Ho_Chi_Minh',
+                }),
+              })}
+            </p>
+          )}
         </div>
         <Button
           ref={refreshButtonRef}
@@ -65,6 +77,7 @@ export function TypingPublicRanking({
                       timeStyle: 'short',
                     })}
                   </time>
+                  {renderDetails?.(entry)}
                 </div>
                 <div className={styles.entryScore}>
                   <strong>{number(entry.correct / 5)} WPM</strong>

@@ -37,6 +37,7 @@ export const TypingCompetition = memo(function TypingCompetition({
   const saveEnabled = usePreference('save', false);
   const summaries = usePreference<SavedSummary[]>('summaries', []);
   const [nickname, setNickname] = useState('');
+  const [email, setEmail] = useState('');
   const [savedTime, setSavedTime] = useState('');
   const [saveError, setSaveError] = useState(false);
   const [layout, setLayout] = useState<ImageLayout>('landscape');
@@ -109,7 +110,14 @@ export const TypingCompetition = memo(function TypingCompetition({
   }
 
   async function publishCurrent() {
-    if (!current || !ticket || !current.nickname || published || publishStatus === 'working')
+    if (
+      !current ||
+      !ticket ||
+      !current.nickname ||
+      !email.trim() ||
+      published ||
+      publishStatus === 'working'
+    )
       return;
     setPublishStatus('working');
     const result = await postTypingLeaderboard({
@@ -117,11 +125,15 @@ export const TypingCompetition = memo(function TypingCompetition({
       challenge,
       ticket,
       nickname: current.nickname,
+      email: email.trim(),
       correct: current.correct,
       accuracy: current.accuracy,
     });
     setPublishStatus(result.error ?? 'published');
-    if (!result.error || result.error === 'alreadySubmitted') onPublished();
+    if (!result.error || result.error === 'alreadySubmitted') {
+      setEmail('');
+      onPublished();
+    }
   }
 
   return (
@@ -185,16 +197,42 @@ export const TypingCompetition = memo(function TypingCompetition({
             </Button>
           </div>
           {publicEnabled && (
-            <div className={styles.publicSubmit}>
+            <form
+              className={styles.publicSubmit}
+              method="post"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void publishCurrent();
+              }}
+            >
               {ticket && current.correct > 0 && (
-                <Button
-                  disabled={!current.nickname || published || publishStatus === 'working'}
-                  onClick={() => void publishCurrent()}
-                  aria-describedby="typing-publish-help"
-                >
-                  {published ? <Check aria-hidden="true" /> : <Send aria-hidden="true" />}
-                  {t(published ? 'competition.public.published' : 'competition.public.publish')}
-                </Button>
+                <div className={styles.submitFields}>
+                  {!published && (
+                    <label className={styles.field}>
+                      {t('competition.public.email')}
+                      <input
+                        type="email"
+                        autoComplete="email"
+                        maxLength={254}
+                        value={email}
+                        disabled={publishStatus === 'working'}
+                        required
+                        aria-describedby="typing-publish-help"
+                        onChange={(event) => setEmail(event.target.value)}
+                      />
+                    </label>
+                  )}
+                  <Button
+                    type="submit"
+                    disabled={
+                      !current.nickname || !email.trim() || published || publishStatus === 'working'
+                    }
+                    aria-describedby="typing-publish-help"
+                  >
+                    {published ? <Check aria-hidden="true" /> : <Send aria-hidden="true" />}
+                    {t(published ? 'competition.public.published' : 'competition.public.publish')}
+                  </Button>
+                </div>
               )}
               <p id="typing-publish-help" className="small">
                 {t(
@@ -212,7 +250,7 @@ export const TypingCompetition = memo(function TypingCompetition({
                     ? t(`competition.public.errors.${publishStatus}`)
                     : ''}
               </p>
-            </div>
+            </form>
           )}
         </div>
       )}

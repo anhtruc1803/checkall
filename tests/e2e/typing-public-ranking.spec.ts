@@ -13,6 +13,7 @@ test('publishes only after consent, shares the same challenge and lets admin hid
   test.setTimeout(130_000);
   const key = process.env.TYPING_LEADERBOARD_TEST_KEY!;
   const nickname = `Ánh-${testInfo.project.name}-${Date.now().toString(36)}`;
+  const email = `typing-${testInfo.project.name}-${Date.now().toString(36)}@example.test`;
   const challenge = 'morning-v1';
   const t = vi.typing.competition;
   const payloads: object[] = [];
@@ -51,6 +52,8 @@ test('publishes only after consent, shares the same challenge and lets admin hid
     await expect(publish).toBeDisabled();
     await expect(archive.getByRole('button', { name: t.download, exact: true })).toBeEnabled();
     await archive.getByLabel(t.nickname).fill(nickname);
+    await expect(publish).toBeDisabled();
+    await archive.getByLabel(t.public.email).fill(email);
     await expect(publish).toBeEnabled();
     expect(payloads).toHaveLength(1);
     await expect(board.getByText(nickname)).toHaveCount(0);
@@ -65,6 +68,7 @@ test('publishes only after consent, shares the same challenge and lets admin hid
         correct: 9,
         accuracy: 100,
         nickname,
+        email,
       },
     ]);
     expect(await page.evaluate(() => localStorage.getItem('device-lab:summaries'))).toBeNull();
@@ -79,6 +83,11 @@ test('publishes only after consent, shares the same challenge and lets admin hid
     ).toHaveCount(0);
     const before = await request.get(`${leaderboardPath}?challenge=${challenge}`);
     const { entries } = await before.json();
+    expect(JSON.stringify(entries)).not.toContain(email);
+    await expect(board.getByText(email)).toHaveCount(0);
+    expect((await request.get(`${leaderboardPath}/admin?challenge=${challenge}`)).status()).toBe(
+      401,
+    );
     const { id } = entries.find((entry: { nickname: string }) => entry.nickname === nickname);
     const denied = await request.post(`${leaderboardPath}/admin`, {
       data: { action: 'hide', challenge, id },
@@ -144,6 +153,7 @@ test('publishes only after consent, shares the same challenge and lets admin hid
     const name = english.hideNamed.replace('{name}', nickname);
     const hide = privateBoard.getByRole('button', { name });
     await expect(hide).toBeVisible();
+    await expect(privateBoard.getByText(email, { exact: true })).toBeVisible();
     await viewer.reload();
     await expect(score).toBeVisible();
     await expect(viewer.getByRole('button', { name })).toHaveCount(0);
@@ -175,4 +185,66 @@ test('publishes only after consent, shares the same challenge and lets admin hid
   } finally {
     await guest.close();
   }
+});
+
+test('admin can confirm a new week and explicitly delete a closed week or month', async ({
+  page,
+}, testInfo) => {
+  const locale =
+    testInfo.project.name === 'firefox' || testInfo.project.name === 'mobile' ? 'vi' : 'en';
+  const t = (locale === 'vi' ? vi : en).typing.competition.public;
+  const actions: object[] = [];
+  const archive = { id: 1, openedAt: '2026-11-16T00:00:00Z', closedAt: '2026-11-23T00:00:00Z' };
+  let current = { id: 2, openedAt: '2026-11-23T00:00:00Z', closedAt: null };
+  let months = ['2026-11'];
+  await page.route(`**${leaderboardPath}/admin**`, async (route) => {
+    if (route.request().method() === 'GET') {
+      const week =
+        new URL(route.request().url()).searchParams.get('week') === '1' ? archive : current;
+      return route.fulfill({
+        json: { enabled: true, week, weeks: [current, archive], months, entries: [], more: false },
+      });
+    }
+    const body = route.request().postDataJSON();
+    if (body.action === 'signIn') return route.continue();
+    actions.push(body);
+    if (body.action === 'closeWeek') {
+      current = { id: 3, openedAt: '2026-11-30T00:00:00Z', closedAt: null };
+      return route.fulfill({ json: { ok: true } });
+    }
+    if (body.action === 'deleteMonth') months = [];
+    return route.fulfill({ json: { ok: true, deleted: 1 } });
+  });
+  await page.goto(`/${locale}/admin/typing-leaderboard`);
+  await page.getByLabel(t.adminKey).fill(process.env.TYPING_LEADERBOARD_TEST_KEY!);
+  await page.getByRole('button', { name: t.signIn }).click();
+  const closeWeek = page.getByRole('button', { name: t.closeWeek });
+  await expect(closeWeek).toBeEnabled();
+  await page.getByText(t.retention, { exact: true }).click();
+  const deleteWeek = page.getByRole('button', { name: t.deleteWeek });
+  const deleteMonth = page.getByRole('button', { name: t.deleteMonth });
+  await expect(deleteWeek).toBeDisabled();
+  await expect(deleteMonth).toBeDisabled();
+
+  page.once('dialog', (dialog) => dialog.dismiss());
+  await closeWeek.click();
+  expect(actions).toEqual([]);
+  page.once('dialog', (dialog) => dialog.accept());
+  await closeWeek.click();
+  await expect(page.getByRole('status').filter({ hasText: t.weekOpened })).toBeVisible();
+  await page.getByRole('combobox', { name: t.week, exact: true }).selectOption('1');
+  await expect(closeWeek).toBeDisabled();
+  await expect(deleteWeek).toBeEnabled();
+  page.once('dialog', (dialog) => dialog.accept());
+  await deleteWeek.click();
+  await page.getByRole('combobox', { name: t.month, exact: true }).selectOption('2026-11');
+  await expect(deleteMonth).toBeEnabled();
+  page.once('dialog', (dialog) => dialog.accept());
+  await deleteMonth.click();
+  await expect(deleteMonth).toBeDisabled();
+  expect(actions).toEqual([
+    { action: 'closeWeek', week: 2 },
+    { action: 'deleteWeek', week: 1 },
+    { action: 'deleteMonth', month: '2026-11' },
+  ]);
 });

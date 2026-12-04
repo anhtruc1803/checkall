@@ -6,7 +6,7 @@ Hướng đã được người dùng chọn ngày 23/11/2026: **bảng điều 
 
 - Trang công cụ: Workbench. Tiêu đề ngắn, chuyển công cụ cùng nhóm, điều khiển, vùng thử/nhập liệu, kết quả và hướng dẫn.
 - Tiện ích: nhập ở trái, kết quả ở phải khi đủ rộng; trên mobile giữ thứ tự nhập → kết quả theo DOM.
-- Danh mục Tiện ích chia theo Số và tiền, Văn bản, Đơn vị và ngày. Tên thẻ 18 px và mô tả riêng 16 px ở cỡ chữ mặc định. Desktop dùng hai cột thẻ, còn mobile dùng một cột và đặt tên nhóm phía trên.
+- Danh mục Tiện ích chia theo Số và tiền, Văn bản, Đơn vị và ngày, QR và hình ảnh. Tên thẻ 20 px và mô tả 17 px ở cỡ chữ mặc định. Desktop dùng hai cột thẻ, còn mobile dùng một cột và đặt tên nhóm phía trên.
 - Danh mục và mục nổi bật dùng thẻ chung với icon riêng, hình minh họa tĩnh và câu mô tả ngắn VI/EN. Trang công cụ lặp lại icon và đặt hình minh họa cạnh tiêu đề khi đủ chỗ. Hình minh họa dùng CSS, icon và ký hiệu ví dụ.
 - Thiết bị: toolbar rõ ràng, vùng tương tác riêng, thông số có nhãn và đơn vị. Camera trống có hướng dẫn ngay trong vùng xem trước.
 - Trang chủ: ô tìm công cụ và lối tắt theo vấn đề xuất hiện đầu trang. Hai khối nằm cạnh nhau trên desktop và xếp theo thứ tự tìm kiếm → vấn đề trên mobile. Danh mục, thông tin thiết bị và hình minh họa nằm ở các phần tiếp theo.
@@ -16,13 +16,15 @@ Hướng đã được người dùng chọn ngày 23/11/2026: **bảng điều 
 
 Giữ nhận diện xanh, Geist Variable cho giao diện và Geist Mono Variable cho số đo. Tokens chung ở `tokens.css`; màu mới dùng OKLCH và ánh xạ riêng cho Dark/Light. Màu mẫu kiểm tra màn hình RGB và canvas đo được giữ nguyên.
 
+Chữ thân bài 18 px, nhãn điều khiển 17 px và chữ phụ 16 px ở cỡ chữ mặc định. Tiêu đề dùng `clamp()` kết hợp `rem` và chiều rộng màn hình. Trên điện thoại, mô tả và thông tin phép đo chiếm toàn chiều rộng dưới hàng tiêu đề của công cụ.
+
 Không thêm font, ảnh nền hoặc thư viện animation. Dùng icon Lucide có sẵn; icon trang trí ẩn khỏi accessibility tree. Không dùng số liệu giả, mô phỏng waveform hoặc camera/gamepad đang hoạt động khi chưa có dữ liệu.
 
 ## Khoảng cách và trạng thái
 
 Thang 4px hiện có: 4/8/16/24/32/48/72px qua các token `--space-*`. Button/input tối thiểu 44px. Border không đổi độ dày khi focus. Giữ focus ring tức thì, nhãn visible, lỗi `aria-invalid`/`aria-describedby`, loading/disabled/success từ trạng thái engine thực tế.
 
-Hover chỉ tăng phản hồi nhẹ, transform/opacity; không animation lặp hoặc entrance che nội dung. Reduced motion bỏ chuyển động không cần thiết. Không sticky toolbar che focus, không capture phím ngoài vùng thử.
+Hover và focus đổi màu nền hoặc đường viền. Trên thiết bị có chuột, mũi tên của thẻ dịch nhẹ về phía điều hướng. Reduced motion bỏ chuyển động không cần thiết. Focus bàn phím giữ viền rõ và hiển thị nội dung ngay.
 
 ## Responsive và nội dung
 

@@ -124,12 +124,12 @@
   "noResults": "No matching tools found.",
   "toolsCount": "{count} tools",
   "heroTitle": "Test your device.\nKnow every detail.",
-  "heroDescription": "{count} device testing tools and everyday calculators. Free, with nothing to install.",
+  "heroDescription": "{count} free tools for device checks and everyday tasks, right in your browser.",
   "homeDiscovery": {
-    "title": "Device tests and everyday tools",
+    "title": "Device tests\nand everyday tools",
     "navigation": "Main navigation",
-    "searchLabel": "Find a tool or describe a problem",
-    "searchExample": "Try keys keep repeating or unit converter…",
+    "searchLabel": "Search by tool name or problem",
+    "searchExample": "Try repeating keys or unit converter…",
     "clear": "Clear quick search",
     "noResults": "No matching tools. Try a shorter term such as “keyboard” or “unit converter”.",
     "browseAll": "Browse all {count} tools"
@@ -154,11 +154,11 @@
   "supported": "Supported",
   "unsupported": "Not supported by this browser or device.",
   "fullscreenUnavailable": "Fullscreen is unavailable; you can still inspect the test area.",
-  "featured": "A good place to start",
-  "featuredDescription": "Frequently used tests",
+  "featured": "Common device tests",
+  "featuredDescription": "Screen, keyboard and mouse",
   "viewAll": "View all",
   "catalogTitle": "All tools",
-  "catalogDescription": "Test your device or choose a utility for everyday work.",
+  "catalogDescription": "Filter by device or utility group.",
   "all": "All",
   "howTitle": "From observation to understanding",
   "how1": "Choose a test",
@@ -689,7 +689,7 @@
     },
     "measurements": {
       "title": "Keys, mouse and history",
-      "body": "Key, mouse and controller data are not sent to the server. Local history saves summaries only when you enable saving and select Save. When you submit a score, the server stores the challenge, nickname, correct character count, accuracy and submission time. Anyone who opens the leaderboard can see the nickname and score. An administrator can hide public scores."
+      "body": "Key, mouse and controller data are not sent to the server. Local history saves summaries only when you enable saving and select Save. When you submit a typing score, the server uses your email to keep your best result per challenge each week. The public board shows nicknames and scores. Only the administrator can view emails to contact participants. The administrator can hide scores and delete results from closed weeks. You can download a PNG without submitting your score."
     },
     "media": {
       "title": "Microphone and camera",
@@ -713,7 +713,7 @@
         "riverside-v1": "Riverside survey"
       },
       "copyLink": "Copy challenge link",
-      "rules": "Type for 60 seconds. Corrections and Vietnamese input methods are allowed. Pasting and dropping text are blocked.",
+      "rules": "Type for 60 seconds. You can edit and use Vietnamese input methods. Pasting and dropping are blocked.",
       "ranking": "Attempts on this device",
       "rankingScope": "Saved attempts for this challenge in this browser.",
       "empty": "No saved attempts for this challenge yet.",
@@ -732,15 +732,17 @@
       "accuracyValue": "{value}% accurate",
       "cardChallenge": "{challenge} · 60 seconds",
       "public": {
-        "heading": "Public leaderboard",
+        "heading": "Weekly leaderboard",
         "scope": "{challenge} · Ranked by WPM, then accuracy. Identical scores share a rank.",
+        "weekSince": "Open since {date} (Vietnam time)",
         "start": "Start a public attempt",
         "startHelp": "Select this before typing to submit your score after the 60-second attempt.",
         "ready": "Public attempt ready",
         "readyHelp": "The timer begins when you start typing.",
         "publish": "Submit public score",
-        "publishHelp": "Enter a nickname to submit. The leaderboard shows your nickname, score and submission time.",
-        "published": "Public score submitted",
+        "email": "Contact email",
+        "publishHelp": "Enter a nickname and email to submit. Each email keeps the best score per challenge each week. Only the administrator can see your email.",
+        "published": "Attempt received",
         "privateAttempt": "To submit a score, select Start a public attempt before typing next time.",
         "zeroScore": "Enter at least one correct character to submit a score.",
         "empty": "This challenge has no public scores yet.",
@@ -761,15 +763,31 @@
         "hideNamed": "Hide score for {name}",
         "confirmHide": "Hide the score for {name} from the public leaderboard?",
         "hidden": "The score was hidden from the leaderboard.",
+        "week": "Competition week",
+        "currentWeek": "Current week",
+        "closeWeek": "Close week and open next week",
+        "confirmClose": "Close the current week for all challenges and open an empty leaderboard? The previous results will remain available in moderation.",
+        "weekOpened": "The previous week is closed and a new week is open.",
+        "retention": "Delete old results",
+        "retentionHelp": "Select a closed week above to delete the whole week, or select the submission month in Vietnam time. This applies to all challenges in the selected period. The current week is kept.",
+        "month": "Submission month",
+        "chooseMonth": "Select a month",
+        "deleteWeek": "Delete results for selected week",
+        "deleteMonth": "Delete results for selected month",
+        "confirmDeleteWeek": "Permanently delete scores and emails for all challenges in week {week}?",
+        "confirmDeleteMonth": "Permanently delete scores and emails submitted in {month} across all challenges in closed weeks?",
+        "deleted": "Deleted {deleted, number} results and their email details.",
+        "noEmail": "No email on this older entry",
         "errors": {
           "unavailable": "We could not reach the leaderboard. Try again.",
-          "invalid": "This request is invalid. Check the nickname or start a new attempt.",
+          "invalid": "This request is invalid. Check the nickname and email or start a new attempt.",
           "expired": "This public attempt has expired. Start a new attempt.",
+          "weekClosed": "This competition week has closed. Refresh the board or start a new attempt to submit a score.",
           "tooSoon": "The server has not counted 60 seconds yet. Try again in a few seconds.",
           "alreadySubmitted": "This attempt has already been submitted.",
           "rateLimited": "Many scores are being submitted. Try again in a minute.",
           "unauthorized": "The admin access code is incorrect.",
-          "notFound": "The score was not found for this challenge."
+          "notFound": "No results were found in this selection."
         }
       }
     },
@@ -979,7 +997,7 @@
     "U10": "Resize proportionally and compare image file sizes."
   },
   "utilityCatalog": {
-    "intro": "Calculate percentages, work with text, convert units and count calendar days.",
+    "intro": "Calculate, edit text, convert units, count days, make QR codes and resize images.",
     "searchExample": "Try a percentage or word count…",
     "noResults": "No matching utilities. Try a shorter term or clear the search to see all tools.",
     "sections": {

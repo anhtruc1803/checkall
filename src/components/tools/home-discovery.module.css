@@ -11,17 +11,19 @@
   padding-block: 8px;
 }
 .intro h1 {
-  max-width: 19ch;
-  font-size: clamp(2rem, 4.1vw, 3.75rem);
-  line-height: 1.09;
-  letter-spacing: -0.055em;
+  max-width: 20ch;
+  font-size: var(--text-display);
+  line-height: 1.12;
+  letter-spacing: -0.048em;
+  white-space: pre-line;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .intro > p {
   max-width: 52ch;
   margin-top: 12px;
-  font-size: var(--text-body);
+  font-size: var(--text-lead);
+  line-height: 1.5;
 }
 .search {
   margin-top: 24px;
@@ -37,10 +39,15 @@
   align-items: center;
   gap: 10px;
   padding-inline: 14px 6px;
-  min-height: 56px;
+  min-height: 60px;
   border: 1px solid var(--color-control-border);
   border-radius: var(--radius-md);
   background: var(--color-surface);
+  box-shadow: 0 8px 22px -19px var(--color-shadow);
+}
+.searchBox:focus-within {
+  border-color: var(--color-accent);
+  background: var(--color-workbench-raised);
 }
 .searchBox:has(input:focus-visible) {
   outline: 3px solid var(--color-focus);
@@ -58,6 +65,7 @@
   border: 0;
   background: transparent;
   outline: none;
+  font-size: var(--text-body);
 }
 .searchBox input::-webkit-search-cancel-button {
   appearance: none;
@@ -120,6 +128,7 @@
   min-height: 44px;
   margin-top: 4px;
   white-space: normal;
+  font-size: var(--text-control);
 }
 .catalogLink svg {
   flex-shrink: 0;
@@ -151,6 +160,9 @@
   }
   .intro {
     padding-block: 0;
+  }
+  .searchBox {
+    min-height: 56px;
   }
   .search {
     margin-top: 16px;

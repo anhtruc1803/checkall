@@ -24,7 +24,7 @@
   max-width: 100%;
 }
 .utility-tool .field {
-  font-size: 0.9rem;
+  font-size: var(--text-control);
 }
 .utility-result {
   background: var(--color-bg);
@@ -34,7 +34,7 @@
   min-width: 0;
 }
 .utility-result h2 {
-  font-size: 0.9rem;
+  font-size: var(--text-control);
   color: var(--color-muted);
   margin: 0 0 12px;
 }

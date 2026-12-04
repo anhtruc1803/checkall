@@ -33,8 +33,8 @@ test('utilities are grouped and searchable in both languages', async ({ page }) 
       );
       await expect(card.locator(`[data-tool-art="${tool.id}"]`)).toBeVisible();
     }
-    await expect(cards.first().locator('h3')).toHaveCSS('font-size', '18px');
-    await expect(cards.first().locator('p')).toHaveCSS('font-size', '16px');
+    await expect(cards.first().locator('h3')).toHaveCSS('font-size', '20px');
+    await expect(cards.first().locator('p')).toHaveCSS('font-size', '17px');
 
     await input.fill('unmatched-search-example');
     await expect(cards).toHaveCount(0);

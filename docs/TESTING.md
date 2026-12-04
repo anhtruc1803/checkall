@@ -1,5 +1,14 @@
 # Kiểm thử
 
+## Bảng xếp hạng Thi gõ theo tuần — local, 04/12/2026
+
+1. Mở [Thi gõ VI](http://127.0.0.1:3100/vi/keyboard/vietnamese-typing?challenge=morning-v1) hoặc [Thi gõ EN](http://127.0.0.1:3100/en/keyboard/vietnamese-typing?challenge=morning-v1). Bấm **Bắt đầu lượt công khai**, gõ một phần đề và chờ hết 60 giây. Thử tải PNG ngay, sau đó điền biệt danh và email thử rồi bấm **Gửi kết quả công khai**. Không dùng email thật khi thử.
+2. Dùng cùng email cho lượt khác của cùng đề và so sánh bảng tuần. Điểm cao hơn thay lượt cũ. Điểm thấp hơn hoặc bằng thì giữ lượt cũ. Cùng email ở đề khác có điểm riêng. API công khai và ảnh PNG không chứa trường email. Trang quyền riêng tư giải thích email dùng để liên hệ và gộp điểm.
+3. Mở [Quản trị VI](http://127.0.0.1:3100/vi/admin/typing-leaderboard) hoặc [Quản trị EN](http://127.0.0.1:3100/en/admin/typing-leaderboard) và dùng mã quản trị local hiện có. Xác nhận email hiện trong quản trị. Bấm **Chốt tuần và mở tuần mới**, làm mới bảng công khai rồi chọn tuần vừa chốt trong quản trị để đối chiếu. Vé của kỳ cũ không gửi được sau lúc chốt.
+4. Với dữ liệu thử, mở **Xóa kết quả cũ**. Chọn tuần đã chốt để xóa cả tuần hoặc chọn tháng gửi điểm. Hủy ở hộp xác nhận một lần rồi thực hiện lại để thử xác nhận. Xóa theo tháng tính giờ Việt Nam và áp dụng cho các kết quả của tuần đã chốt, kể cả lượt đã ẩn. Làm mới để đối chiếu tuần đang mở.
+
+Kiểm thử SQLite và API dùng cơ sở dữ liệu tạm. Các bài Playwright dùng cơ sở dữ liệu riêng. Kiểm tra luồng gửi điểm và quyền xem email qua API thật. Bài điều khiển tuần mô phỏng phản hồi quản trị để có thể chạy cùng lúc trên nhiều browser mà không chốt tuần giữa lượt 60 giây của bài khác.
+
 ## Bảng xếp hạng Thi gõ công khai — local, 26/11/2026
 
 ### Cấu hình chạy local

@@ -12,7 +12,7 @@
 }
 .brand {
   gap: 12px;
-  font-size: 1.25rem;
+  font-size: var(--text-card-title);
   flex-shrink: 0;
 }
 .brand-mark {
@@ -26,8 +26,8 @@
   margin-top: 1px;
   color: var(--color-muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.03em;
   font-weight: 400;
 }
 .header-actions .button {
@@ -50,7 +50,12 @@
   min-height: 44px;
   transition:
     border-color var(--dur-fast),
-    transform var(--dur-fast);
+    transform var(--dur-fast) var(--ease-out);
+}
+.button:disabled:is(:hover, :active),
+.button[aria-disabled='true']:is(:hover, :active) {
+  transform: none;
+  filter: none;
 }
 .button-primary {
   box-shadow: 0 4px 14px -6px var(--color-primary);
@@ -218,7 +223,7 @@ select,
   font-size: 0.65rem;
 }
 .section-head h2 {
-  font-size: clamp(1.55rem, 2.7vw, 2rem);
+  font-size: var(--text-section);
   letter-spacing: -0.04em;
 }
 .section-head > .text-link {

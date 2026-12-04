@@ -5,7 +5,7 @@
   padding: 5px;
   border: 1px solid var(--color-workbench-edge);
   border-radius: var(--radius-md);
-  background: var(--color-workbench-inset);
+  background: var(--color-surface);
 }
 .deviceMenu {
   position: relative;
@@ -17,7 +17,8 @@
   gap: 8px;
   text-align: start;
   line-height: 1.2;
-  font-weight: 630;
+  font-size: var(--text-body);
+  font-weight: 670;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -27,6 +28,12 @@
 .navItem > svg {
   flex-shrink: 0;
   color: var(--color-accent);
+}
+@media (hover: hover) {
+  .navigation .navItem:hover:not([data-current='true']):not([aria-current='page']) {
+    border-color: var(--color-control-border);
+    background: var(--color-accent-bg);
+  }
 }
 .navigation .navItem[aria-expanded='true'] {
   color: var(--color-accent);
@@ -119,6 +126,7 @@
   .navigation .navItem {
     width: 100%;
     padding-inline: 8px;
+    font-size: var(--text-control);
   }
 }
 @media (max-width: 380px) {

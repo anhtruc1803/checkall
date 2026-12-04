@@ -10,14 +10,28 @@ export type PublicTypingEntry = {
   time: string;
 };
 
-export type TypingBoard =
+export type AdminTypingEntry = PublicTypingEntry & { email: string | null };
+
+export type TypingWeek = {
+  id: number;
+  openedAt: string;
+  closedAt: string | null;
+};
+
+export type TypingBoard<Entry extends PublicTypingEntry = PublicTypingEntry> =
   | { enabled: false }
-  | { enabled: true; entries: PublicTypingEntry[]; more: boolean };
+  | { enabled: true; week: TypingWeek; entries: Entry[]; more: boolean };
+
+export type AdminTypingBoard = Extract<TypingBoard<AdminTypingEntry>, { enabled: true }> & {
+  weeks: TypingWeek[];
+  months: string[];
+};
 
 export type LeaderboardError =
   | 'unavailable'
   | 'invalid'
   | 'expired'
+  | 'weekClosed'
   | 'tooSoon'
   | 'alreadySubmitted'
   | 'rateLimited'

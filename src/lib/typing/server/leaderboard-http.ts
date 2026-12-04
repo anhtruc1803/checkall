@@ -9,12 +9,19 @@ import { typingCharacters } from '../score';
 
 export const challengeId = z.enum(typingChallengeIds);
 export const entryId = z.uuid();
+export const weekId = z.number().int().positive().max(Number.MAX_SAFE_INTEGER);
+export const retentionMonth = z.string().regex(/^20\d{2}-(0[1-9]|1[0-2])$/);
+export const leaderboardList = z.object({
+  challenge: challengeId,
+  page: z.coerce.number().int().min(1).max(100_000),
+});
 const nickname = z
   .string()
   .trim()
   .min(1)
   .max(32)
   .regex(/^[^\p{Cc}\p{Cf}\p{Zl}\p{Zp}]+$/u)
+  .refine((name) => !/[^\s@]+@[^\s@]+\.[^\s@]+/.test(name))
   .transform((name) => name.normalize('NFC'));
 
 export const publicAction = z.discriminatedUnion('action', [
@@ -24,6 +31,7 @@ export const publicAction = z.discriminatedUnion('action', [
     challenge: challengeId,
     ticket: z.string().max(180),
     nickname,
+    email: z.string().trim().toLowerCase().max(254).pipe(z.email()),
     correct: z.number().int().positive(),
     accuracy: z.number().min(0).max(100),
   }),
@@ -98,8 +106,13 @@ function sign(value: string, key: string) {
     .digest('base64url');
 }
 
-export function createTypingTicket(challenge: TypingChallengeId, key: string, now: number) {
-  const value = `${randomUUID()}.${challenge}.${now}`;
+export function createTypingTicket(
+  challenge: TypingChallengeId,
+  week: number,
+  key: string,
+  now: number,
+) {
+  const value = `${randomUUID()}.${challenge}.${week}.${now}`;
   return `${value}.${sign(value, key)}`;
 }
 
@@ -109,20 +122,25 @@ export function checkTypingTicket(
   key: string,
   now: number,
 ) {
-  const [id, ticketChallenge, issued, signature, extra] = ticket.split('.');
+  const [id, ticketChallenge, ticketWeek, issued, signature, extra] = ticket.split('.');
   const time = Number(issued);
+  const week = Number(ticketWeek);
   if (
     extra !== undefined ||
     ticketChallenge !== challenge ||
     !entryId.safeParse(id).success ||
+    !weekId.safeParse(week).success ||
     !Number.isSafeInteger(time) ||
     !signature ||
-    !timingSafeEqual(digest(signature), digest(sign(`${id}.${challenge}.${issued}`, key)))
+    !timingSafeEqual(
+      digest(signature),
+      digest(sign(`${id}.${challenge}.${ticketWeek}.${issued}`, key)),
+    )
   )
     return { error: 'invalid' } as const;
   if (now - time < typingDurationMs) return { error: 'tooSoon' } as const;
   if (now - time > 30 * 60_000) return { error: 'expired' } as const;
-  return { id };
+  return { id, week };
 }
 
 const challengeLengths = {

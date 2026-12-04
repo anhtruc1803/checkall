@@ -124,11 +124,11 @@
   "noResults": "Không tìm thấy công cụ phù hợp.",
   "toolsCount": "{count} công cụ",
   "heroTitle": "Kiểm tra thiết bị.\nHiểu từng chi tiết.",
-  "heroDescription": "{count} công cụ kiểm tra thiết bị và tiện ích tính toán hằng ngày. Miễn phí, không cần cài đặt.",
+  "heroDescription": "{count} công cụ miễn phí để kiểm tra thiết bị và làm việc hằng ngày ngay trên trình duyệt.",
   "homeDiscovery": {
-    "title": "Kiểm tra thiết bị và dùng tiện ích",
+    "title": "Kiểm tra thiết bị\nvà tiện ích",
     "navigation": "Điều hướng chính",
-    "searchLabel": "Tìm công cụ hoặc mô tả vấn đề",
+    "searchLabel": "Tìm theo tên công cụ hoặc vấn đề",
     "searchExample": "Thử tìm phím bị lặp, đổi đơn vị…",
     "clear": "Xóa tìm kiếm nhanh",
     "noResults": "Chưa tìm thấy công cụ. Thử từ khóa ngắn hơn như “bàn phím” hoặc “đổi đơn vị”.",
@@ -154,11 +154,11 @@
   "supported": "Có hỗ trợ",
   "unsupported": "Không được hỗ trợ trên trình duyệt hoặc thiết bị này.",
   "fullscreenUnavailable": "Fullscreen không khả dụng; vẫn có thể kiểm tra trong vùng hiển thị.",
-  "featured": "Bắt đầu từ đây",
-  "featuredDescription": "Các phép kiểm tra thường dùng",
+  "featured": "Kiểm tra thường dùng",
+  "featuredDescription": "Màn hình, bàn phím và chuột",
   "viewAll": "Xem tất cả",
   "catalogTitle": "Tất cả công cụ",
-  "catalogDescription": "Kiểm tra thiết bị hoặc chọn tiện ích cho công việc hằng ngày.",
+  "catalogDescription": "Lọc theo thiết bị hoặc nhóm tiện ích.",
   "all": "Tất cả",
   "howTitle": "Từ quan sát đến hiểu rõ",
   "how1": "Chọn phép kiểm tra",
@@ -689,7 +689,7 @@
     },
     "measurements": {
       "title": "Phím, chuột và lịch sử",
-      "body": "Dữ liệu phím, chuột và tay cầm không được gửi lên máy chủ. Lịch sử trên thiết bị chỉ lưu tóm tắt khi bạn bật tùy chọn và bấm Lưu. Khi bạn bấm Gửi kết quả, máy chủ lưu đề thi, biệt danh, số ký tự đúng, độ chính xác và thời điểm gửi. Người mở bảng hạng có thể thấy biệt danh và điểm. Quản trị viên có thể ẩn kết quả công khai."
+      "body": "Dữ liệu phím, chuột và tay cầm không được gửi lên máy chủ. Lịch sử trên thiết bị chỉ lưu tóm tắt khi bạn bật tùy chọn và bấm Lưu. Khi bạn gửi điểm thi gõ, máy chủ dùng email để giữ lượt tốt nhất theo đề trong tuần. Bảng công khai hiển thị biệt danh và điểm. Chỉ quản trị viên xem được email để liên hệ người thi. Quản trị viên có thể ẩn kết quả và xóa dữ liệu của tuần đã chốt. Tải ảnh PNG không yêu cầu gửi điểm."
     },
     "media": {
       "title": "Microphone và camera",
@@ -713,7 +713,7 @@
         "riverside-v1": "Khảo sát ven sông"
       },
       "copyLink": "Sao chép link đề",
-      "rules": "Gõ trong 60 giây. Có thể sửa lỗi và gõ bằng EVKey hoặc UniKey. Ô thi chặn dán và kéo thả văn bản.",
+      "rules": "Thi 60 giây. Có thể sửa lỗi và dùng EVKey hoặc UniKey. Ô thi chặn dán và kéo thả.",
       "ranking": "Lượt thi trên máy",
       "rankingScope": "Các lượt đã lưu cho đề này trong trình duyệt.",
       "empty": "Chưa có lượt thi nào được lưu cho đề này.",
@@ -732,15 +732,17 @@
       "accuracyValue": "Chính xác {value}%",
       "cardChallenge": "{challenge} · 60 giây",
       "public": {
-        "heading": "Bảng xếp hạng công khai",
+        "heading": "Bảng xếp hạng tuần",
         "scope": "{challenge} · Xếp theo WPM, rồi đến độ chính xác. Bằng cả hai chỉ số thì đồng hạng.",
+        "weekSince": "Mở từ {date} (giờ Việt Nam)",
         "start": "Bắt đầu lượt công khai",
         "startHelp": "Bấm trước khi gõ để có thể gửi điểm sau lượt 60 giây.",
         "ready": "Lượt công khai đã sẵn sàng",
         "readyHelp": "Đồng hồ chạy khi bạn bắt đầu gõ.",
         "publish": "Gửi kết quả công khai",
-        "publishHelp": "Nhập biệt danh để gửi. Biệt danh, điểm và thời điểm gửi sẽ hiện trên bảng hạng.",
-        "published": "Đã gửi kết quả công khai",
+        "email": "Email liên hệ",
+        "publishHelp": "Cần biệt danh và email để gửi điểm. Mỗi email giữ lượt tốt nhất theo đề trong tuần. Chỉ quản trị viên thấy email.",
+        "published": "Đã nhận lượt thi",
         "privateAttempt": "Để gửi điểm, chọn Bắt đầu lượt công khai trước khi gõ ở lượt sau.",
         "zeroScore": "Cần có ít nhất một ký tự đúng để gửi điểm.",
         "empty": "Đề này chưa có kết quả công khai.",
@@ -761,15 +763,31 @@
         "hideNamed": "Ẩn kết quả của {name}",
         "confirmHide": "Ẩn kết quả của {name} khỏi bảng xếp hạng công khai?",
         "hidden": "Đã ẩn kết quả khỏi bảng xếp hạng.",
+        "week": "Tuần thi",
+        "currentWeek": "Tuần đang mở",
+        "closeWeek": "Chốt tuần và mở tuần mới",
+        "confirmClose": "Chốt tuần đang mở của tất cả đề và mở bảng trống cho tuần mới? Kết quả tuần cũ vẫn tra được trong quản trị.",
+        "weekOpened": "Đã chốt tuần cũ và mở tuần mới.",
+        "retention": "Xóa kết quả cũ",
+        "retentionHelp": "Chọn một tuần đã chốt ở trên để xóa cả tuần, hoặc chọn tháng gửi điểm theo giờ Việt Nam. Áp dụng cho tất cả đề trong phạm vi đã chọn. Tuần đang mở được giữ lại.",
+        "month": "Tháng gửi điểm",
+        "chooseMonth": "Chọn tháng",
+        "deleteWeek": "Xóa kết quả tuần đã chọn",
+        "deleteMonth": "Xóa kết quả tháng đã chọn",
+        "confirmDeleteWeek": "Xóa vĩnh viễn điểm và email của tất cả đề trong tuần {week}?",
+        "confirmDeleteMonth": "Xóa vĩnh viễn điểm và email của tất cả đề đã gửi trong {month} thuộc các tuần đã chốt?",
+        "deleted": "Đã xóa {deleted, number} kết quả và thông tin email đi kèm.",
+        "noEmail": "Lượt cũ chưa có email",
         "errors": {
           "unavailable": "Chưa kết nối được bảng xếp hạng. Hãy thử lại.",
-          "invalid": "Yêu cầu chưa hợp lệ. Kiểm tra biệt danh hoặc bắt đầu lượt mới.",
+          "invalid": "Yêu cầu chưa hợp lệ. Kiểm tra biệt danh và email hoặc bắt đầu lượt mới.",
           "expired": "Lượt công khai đã hết hạn. Hãy bắt đầu lượt mới.",
+          "weekClosed": "Tuần thi này đã chốt. Hãy làm mới bảng hoặc bắt đầu lượt mới để gửi điểm.",
           "tooSoon": "Máy chủ chưa ghi nhận đủ 60 giây. Hãy gửi lại sau vài giây.",
           "alreadySubmitted": "Lượt này đã được gửi.",
           "rateLimited": "Có nhiều lượt đang gửi điểm. Hãy thử lại sau một phút.",
           "unauthorized": "Mã quản trị chưa đúng.",
-          "notFound": "Không tìm thấy kết quả trong đề này."
+          "notFound": "Không tìm thấy kết quả trong mục đã chọn."
         }
       }
     },
@@ -979,7 +997,7 @@
     "U10": "Đổi chiều rộng, giữ tỷ lệ và so sánh dung lượng ảnh."
   },
   "utilityCatalog": {
-    "intro": "Tính toán, xử lý văn bản, đổi đơn vị và tính ngày.",
+    "intro": "Tính toán, xử lý văn bản, đổi đơn vị, tính ngày, tạo QR và chỉnh ảnh.",
     "searchExample": "Thử tìm tính phần trăm hoặc đếm từ…",
     "noResults": "Không có tiện ích phù hợp. Thử từ khóa ngắn hơn hoặc xóa tìm kiếm để xem tất cả.",
     "sections": {
