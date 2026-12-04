@@ -1,5 +1,15 @@
 # Triển khai và vận hành
 
+## Phát hành nền kỹ thuật và giao diện Thi gõ — 04/12/2026
+
+Ứng dụng production dùng commit `fa3d4d85cf59466fa8ebcca921765c64a8cc414d` và image `device-lab:site-backdrop-fa3d4d8-20261204`. ID image là `sha256:59c062330fa9b2783d09df780833ea102577f29a05adb92dbe8b0caf21793e86`. SHA-256 gói `git archive` là `d489e8182b95579225221126ebcf6c02b8d05d8fab9b23d9ae6ea5727e3687b5`. [Commit ứng dụng](https://github.com/anhtruc1803/checkall/commit/fa3d4d85cf59466fa8ebcca921765c64a8cc414d)
+
+Trước khi chuyển bản, CI Linux sạch đạt kiểm thử ứng dụng và Docker smoke. Lighthouse mobile đạt median 96–99 trên trang chủ, Tiện ích và Thi gõ ở VI/EN. Container ứng viên trên VPS dùng bản sao SQLite trong volume riêng để kiểm tra 52 công cụ, 104 trang VI/EN, 126 URL sitemap, bảng tuần và phân quyền. [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/47286741601) · [Lighthouse mobile](https://github.com/anhtruc1803/checkall/actions/runs/47286741472)
+
+Đã sao lưu SQLite trực tuyến trước khi chuyển bản và kiểm tra tính toàn vẹn bản sao tại `/opt/device-lab/backups/site-backdrop-fa3d4d8/pre-cutover.sqlite` với quyền `0600`. Ứng dụng tiếp tục dùng volume `device-lab_typing-leaderboard` và file cơ sở dữ liệu hiện có. Schema giữ phiên bản 1. Sau chuyển bản, `PRAGMA quick_check` trả `ok` và tuần đang mở cùng các tuần đã chốt vẫn đọc được. Image bản `25d2920`, cấu hình Nginx trước khi chuyển và bản sao SQLite được giữ để khôi phục khi cần.
+
+HTTPS `/api/health` trả 200 với header `X-Device-Lab-Release: fa3d4d8`. Container healthy, Node.js chạy trên mạng nội bộ Docker, Nginx qua kiểm tra cấu hình. Kiểm tra sau triển khai xác nhận nền mới, bảng tuần VI/EN, hai khổ PNG, phản hồi 401 cho API quản trị khi chưa xác thực và sitemap đủ 126 URL. Phiên kiểm tra HTTPS chỉ đọc bảng và xuất PNG, không ghi điểm thử lên bảng công khai. Log Nginx và ứng dụng không có dòng lỗi tại thời điểm kiểm tra. [Trang đang chạy](https://a.ap.vn/vi)
+
 ## Đã phát hành bảng xếp hạng Thi gõ theo tuần — 04/12/2026
 
 a.ap.vn phục vụ `25d2920a8c1bc604926f21daaf3b2aab76a84103`, image `device-lab:typing-weekly-25d2920-20261204` có ID `sha256:f1a71f02146c95e9bdbc0e3d9b052cf7674fa1b70a73c42e72229c27daadb4bb`. SHA256 của archive source là `855486da8d8bcc7d182fc3969547f751fdad3083509c663cef037e1ad5f65c4a`. CI Linux đạt 602 unit/tích hợp, 582 E2E và Docker smoke. Đã đối chiếu 36 lượt Lighthouse sạch trước chuyển, median mobile 99–100. Ứng viên VPS dùng container và volume riêng để thử restart, đăng nhập, email, ẩn điểm, chốt tuần, xóa kỳ và diễn tập nâng SQLite. [Commit](https://github.com/anhtruc1803/checkall/commit/25d2920a8c1bc604926f21daaf3b2aab76a84103) · [CI](https://github.com/anhtruc1803/checkall/actions/runs/47261950372) · [Lighthouse](PERFORMANCE.md#bảng-xếp-hạng-thi-gõ-theo-tuần--lighthouse-trước-chuyển-04122026)

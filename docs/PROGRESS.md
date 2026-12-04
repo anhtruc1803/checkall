@@ -1,5 +1,13 @@
 # Tiến độ Device Lab
 
+## Phát hành giao diện nền kỹ thuật — 04/12/2026
+
+Đã triển khai `fa3d4d8` lên [a.ap.vn](https://a.ap.vn/vi). Nền kỹ thuật dùng chung cho toàn bộ trang, với màu riêng cho Light và Dark. Trang chủ có lối tắt Thi gõ và bảng tuần. Màn Thi gõ đặt WPM, độ chính xác và tải PNG ngay dưới bài thi. Biểu mẫu biệt danh và email xuất hiện khi người thi chọn gửi kết quả vào bảng tuần.
+
+Các thay đổi chính nằm ở `src/app/globals.css`, `src/app/[locale]/page.tsx`, các stylesheet của trang chủ và Thi gõ, cùng bộ dịch VI/EN. Giữ đủ 52 công cụ. Kiểm tra trước khi chuyển bản xác nhận 104 trang công cụ VI/EN và 126 URL sitemap. Sau khi chuyển, HTTPS công khai hiển thị nền mới ở trang chủ và Thi gõ, đọc được bảng tuần bằng cả hai ngôn ngữ và tải được hai khổ PNG. API công khai bỏ trường email. Trang và API quản trị kiểm tra quyền truy cập.
+
+CI sạch đạt build, lint, typecheck, quét secret, 602 bài unit/tích hợp, 586 bài E2E và Docker smoke. Sáu bài kiểm tra Permissions Policy được bỏ qua trên Firefox và WebKit theo khả năng hỗ trợ. Trước khi cập nhật website, 36 lượt Lighthouse mobile cho median 96–99 trên sáu trang của bản mới. Xem [kết quả kiểm thử](TESTING.md), [số đo Lighthouse](PERFORMANCE.md) và [biên bản triển khai](DEPLOYMENT.md).
+
 ## Nền kỹ thuật dùng chung — bản local, 04/12/2026
 
 Áp dụng nền CSS dùng chung từ layout VI/EN cho trang chủ, danh mục, công cụ, quyền riêng tư và quản trị. Nền gồm lưới mảnh, ánh xanh ngọc và tím ở rìa, mờ dần khi xuống nội dung. Dùng màu riêng cho Dark/Light và hỗ trợ chế độ tương phản cao. Thay đổi nằm ở `src/app/globals.css` và `tokens.css`.

@@ -1,5 +1,20 @@
 # Hiệu năng và kết quả đo
 
+## Nền kỹ thuật dùng chung — Lighthouse trước chuyển, 04/12/2026
+
+So sánh production `25d2920` với ứng viên `fa3d4d8` trên cùng runner Linux. Ba lượt mobile mỗi trang ở mỗi bản, tổng **36 lượt sạch** với profile Chromium mới. Cả 12 lượt trên trang đề thi xác minh API bảng hạng đang bật. Lighthouse xác minh đúng trang và ghi nhận 0 script bên ngoài trong bộ đo. [Báo cáo và artifact](https://github.com/anhtruc1803/checkall/actions/runs/47286741472)
+
+| Trang | Performance trước → sau | FCP/LCP sau (ms) | TBT sau (ms) | CLS sau |
+| --- | ---: | ---: | ---: | ---: |
+| Trang chủ VI | 97 → 96 | 1.216 | 210,5 | 0,0156 |
+| Trang chủ EN | 97 → 97 | 1.214 | 208,0 | 0,0007 |
+| Tiện ích VI | 97 → 99 | 1.067 | 108,0 | 0,0142 |
+| Tiện ích EN | 99 → 99 | 1.065 | 95,5 | 0,0002 |
+| Thi gõ VI | 99 → 99 | 1.068 | 113,5 | 0,0153 |
+| Thi gõ EN | 100 → 99 | 1.065 | 97,5 | 0,0007 |
+
+Ứng viên đạt median mobile từ 96 đến 99. Accessibility, Best Practices và SEO đều đạt median 100. Tổng JavaScript truyền là 204.352 byte cho trang chủ/Tiện ích và 230.342 byte cho Thi gõ. Tất cả lượt đo của ứng viên ghi 0 byte ảnh tải riêng. Nền mới được vẽ bằng CSS. Đây là số đo lab trước khi chuyển.
+
 ## Trang chủ và Thi gõ — đo bản local, 04/12/2026
 
 So sánh nền `0e1779a` với bản mẫu giao diện trên cùng máy Windows qua HTTPS loopback. Lighthouse mobile chạy sau khi các bài kiểm thử dừng, profile Chromium mới cho mỗi lượt, ba lượt mỗi trang ở mỗi bản, tổng 24 lượt sạch. SQLite thử bật ở cả hai bản và xác minh API bảng hạng trên trang đề thi. Lượt HTTP ban đầu có script Kaspersky, còn lượt thăm dò HTTPS chạy đồng thời với E2E. Hai đợt thăm dò không nằm trong bảng median. Bản trước và bản mới đo tuần tự. Số liệu này dùng cho bản duyệt local.

@@ -1,5 +1,13 @@
 # Kiểm thử
 
+## Nghiệm thu phát hành giao diện nền kỹ thuật — 04/12/2026
+
+CI Linux sạch chạy commit `fa3d4d8` qua `pnpm lint`, `pnpm typecheck`, quét secret, `pnpm build`, `pnpm test` và bộ Playwright đầy đủ. Kết quả 602 bài unit/tích hợp và 586 bài E2E đạt, không có bài E2E lỗi hoặc phải thử lại để đạt. Bốn cấu hình gồm Chromium, Firefox, WebKit và Chromium giả lập mobile. Sáu bài Permissions Policy của Gamepad, Microphone và Camera bỏ qua trên Firefox và WebKit theo khả năng hỗ trợ. [Log và kết quả CI](https://github.com/anhtruc1803/checkall/actions/runs/47286741601)
+
+Docker smoke trên runner đạt. Container ứng viên trên VPS xác minh 52 công cụ, 104 trang VI/EN, 126 URL sitemap và quyền đọc bảng tuần trên bản sao SQLite. Trước khi cập nhật website, đo Lighthouse mobile ba lượt mỗi trang trên sáu trang cho cả hai bản. Median bản mới đạt 96–99. [Số đo thực tế](PERFORMANCE.md)
+
+Sau cập nhật, Playwright qua HTTPS công khai xác minh nền kỹ thuật ở trang chủ và Thi gõ VI/EN, mở bảng tuần, tải cả hai kích thước PNG và chặn API quản trị đối với khách. Kiểm tra origin xác nhận người quản trị đọc được tuần đang mở và các tuần đã chốt. Phiên kiểm tra production không gửi điểm hay xóa dữ liệu.
+
 ## Nghiệm thu phát hành bảng Thi gõ theo tuần — 04/12/2026
 
 Commit `25d2920` chạy trên Linux với image Playwright đã pin. Lint, typecheck, quét secret, build 136 mục và 602/602 unit/tích hợp trên 48 file đều đạt. Playwright có 582 bài đạt, sáu bài Permissions Policy bỏ qua theo hỗ trợ của từng trình duyệt. Chromium, Firefox, WebKit và Chromium mobile xác minh luồng thi thật 60 giây, email chỉ có trong quản trị, tải PNG và 104 trang VI/EN. Hồi quy API và SQLite xác minh cùng email giữ điểm tốt nhất theo đề và tuần, vé kỳ cũ bị từ chối, xóa tháng theo giờ Việt Nam và tuần đang mở được bảo vệ. [Log CI và artifact](https://github.com/anhtruc1803/checkall/actions/runs/47261950372)
