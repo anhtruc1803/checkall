@@ -77,12 +77,8 @@
     "chooseDevice": "Choose a tool category",
     "quickStart": "Quick start",
     "explore": "Explore the toolkit",
-    "liveOverview": "Browser-reported information",
     "clearSearch": "Clear search query",
-    "filterHint": "Filter by group or category",
-    "sceneAction": "Toggle the illustrated lab lighting",
-    "sceneHint": "Tap to add a little colour",
-    "sceneCaption": "Your device testing corner"
+    "filterHint": "Filter by group or category"
   },
   "audio": "Audio",
   "camera": "Camera",
@@ -126,6 +122,9 @@
   "heroTitle": "Test your device.\nKnow every detail.",
   "heroDescription": "{count} free tools for device checks and everyday tasks, right in your browser.",
   "homeDiscovery": {
+    "deviceDetails": "Details",
+    "deviceOs": "OS (inferred)",
+    "deviceScreen": "Screen (CSS px)",
     "title": "Device tests\nand everyday tools",
     "navigation": "Main navigation",
     "searchLabel": "Search by tool name or problem",
@@ -133,6 +132,8 @@
     "clear": "Clear quick search",
     "noResults": "No matching tools. Try a shorter term such as “keyboard” or “unit converter”.",
     "browseAll": "Browse all {count} tools",
+    "pauseCircuit": "Stop circuit motion",
+    "playCircuit": "Start circuit motion",
     "typing": {
       "title": "60-second Vietnamese typing contest",
       "description": "Test your speed and accuracy, then compare scores on the weekly leaderboard.",

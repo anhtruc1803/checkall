@@ -20,9 +20,12 @@
   --color-violet: #c4adff;
   --color-teal: #74d9c4;
   --color-amber: #f4c277;
-  --color-backdrop-grid: color-mix(in srgb, var(--color-accent) 13%, transparent);
-  --color-backdrop-teal: color-mix(in srgb, var(--color-teal) 18%, transparent);
-  --color-backdrop-violet: color-mix(in srgb, var(--color-violet) 23%, transparent);
+  --color-backdrop-circuit: rgb(146 181 211 / 47%);
+  --color-backdrop-spark: #72e1ff;
+  --color-backdrop-spark-violet: #d3a0ff;
+  --color-backdrop-spark-gold: #ffdc8d;
+  --color-backdrop-metal: rgb(126 152 180 / 11%);
+  --color-backdrop-edge: rgb(97 129 155 / 11%);
   --color-shadow: #02050b;
   --shadow-panel: 0 24px 64px -28px var(--color-shadow);
   --shadow-hover: 0 16px 32px -20px var(--color-shadow);
@@ -100,9 +103,12 @@
   --color-violet: #6b43b5;
   --color-teal: #176e61;
   --color-amber: #8b5208;
-  --color-backdrop-grid: color-mix(in srgb, var(--color-accent) 10%, transparent);
-  --color-backdrop-teal: color-mix(in srgb, var(--color-teal) 10%, transparent);
-  --color-backdrop-violet: color-mix(in srgb, var(--color-violet) 14%, transparent);
+  --color-backdrop-circuit: rgb(85 108 133 / 34%);
+  --color-backdrop-spark: #0065b8;
+  --color-backdrop-spark-violet: #7a2bbd;
+  --color-backdrop-spark-gold: #995200;
+  --color-backdrop-metal: rgb(119 132 150 / 12%);
+  --color-backdrop-edge: rgb(142 156 174 / 11%);
   --color-shadow: #b5c2d5;
   --color-control-border: #7b8ba2;
 }

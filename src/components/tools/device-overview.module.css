@@ -1,0 +1,113 @@
+.panel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid var(--color-result-edge);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(132deg, var(--color-result-surface), var(--color-surface) 76%);
+  box-shadow: var(--shadow-panel);
+}
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-block-end: 8px;
+}
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-section);
+}
+.header h2 svg {
+  flex: none;
+  color: var(--color-accent);
+}
+.toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: var(--text-control);
+  font-weight: 600;
+}
+.toggle:hover {
+  background: var(--color-accent-bg);
+}
+.toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.reading {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-workbench-inset);
+  overflow-wrap: anywhere;
+}
+.reading dt {
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.25;
+}
+.reading dd {
+  margin: 4px 0 0;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.details {
+  margin-block-start: 8px;
+}
+.details p {
+  margin-block-start: 8px;
+  font-size: var(--text-small);
+}
+.localNote {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-success);
+}
+.localNote svg {
+  flex: none;
+}
+@media (max-width: 480px) {
+  .panel {
+    padding: 8px;
+    border-radius: var(--radius-md);
+  }
+  .header {
+    margin-block-end: 4px;
+  }
+  .header h2 {
+    font-size: 1.125rem;
+  }
+  .toggle {
+    font-size: 1rem;
+  }
+  .readings {
+    gap: 4px;
+  }
+  .reading {
+    padding: 4px 7px;
+  }
+  .reading dt {
+    font-size: 0.875rem;
+  }
+  .reading dd {
+    margin-block-start: 1px;
+    font-size: 1rem;
+  }
+}

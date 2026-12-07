@@ -1,9 +1,9 @@
 import { setRequestLocale, getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { ShieldCheck, ArrowRight, Layers3, Timer, ListOrdered } from 'lucide-react';
+import { CircuitMotionControl } from '@/components/layout/circuit-motion-control';
 import PolicyLink from '@/components/navigation/policy-link';
 import { CategoryArt } from '@/components/tools/category-art';
-import { LabScene } from '@/components/tools/lab-scene';
 import { ProblemChooser } from '@/components/tools/problem-chooser';
 import { DeviceOverview } from '@/components/tools/device-overview';
 import { ToolCard } from '@/components/tools/tool-card';
@@ -36,12 +36,19 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
           <h1>{t('homeDiscovery.title')}</h1>
           <p>{t('heroDescription', { count: tools.length })}</p>
           <HomeToolSearch index={index} />
+        </div>
+        <DeviceOverview />
+        <ProblemChooser locale={locale} />
+        <div className={styles.discoveryActions}>
           <a href="#catalog" className={`text-link ${styles.catalogLink}`}>
             {t('homeDiscovery.browseAll', { count: tools.length })}
             <ArrowRight size={16} aria-hidden="true" />
           </a>
+          <CircuitMotionControl
+            pause={t('homeDiscovery.pauseCircuit')}
+            play={t('homeDiscovery.playCircuit')}
+          />
         </div>
-        <ProblemChooser locale={locale} />
       </div>
       <section className={styles.spotlight} aria-labelledby="typing-spotlight-title">
         <div className={styles.spotlightCopy}>
@@ -125,16 +132,6 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         </div>
         <Catalog heroSearch index={index} />
       </section>
-      <div className={styles.context}>
-        <div className="home-device-summary">
-          <DeviceOverview />
-        </div>
-        <LabScene
-          label={t('interface.sceneAction')}
-          hint={t('interface.sceneHint')}
-          caption={t('interface.sceneCaption')}
-        />
-      </div>
       <section className="section">
         <h2>{t('howTitle')}</h2>
         <div className="guide">

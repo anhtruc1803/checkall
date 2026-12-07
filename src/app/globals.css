@@ -24,23 +24,13 @@ html[data-theme='light'] {
   color-scheme: light;
 }
 body {
-  --backdrop-grid-step: 2rem;
+  position: relative;
+  isolation: isolate;
   background-color: var(--color-bg);
   background-image:
-    linear-gradient(180deg, transparent 13%, var(--color-bg) 100%),
-    repeating-linear-gradient(
-      90deg,
-      var(--color-backdrop-grid) 0 1px,
-      transparent 1px var(--backdrop-grid-step)
-    ),
-    repeating-linear-gradient(
-      0deg,
-      var(--color-backdrop-grid) 0 1px,
-      transparent 1px var(--backdrop-grid-step)
-    ),
-    radial-gradient(ellipse 39rem 30rem at 100% 0%, var(--color-backdrop-violet), transparent 76%),
-    radial-gradient(ellipse 34rem 28rem at 0% 24%, var(--color-backdrop-teal), transparent 76%);
-  background-size: 100% clamp(36rem, 100vh, 56rem);
+    radial-gradient(ellipse 42rem 28rem at 0 12%, var(--color-backdrop-metal), transparent 100%),
+    radial-gradient(ellipse 38rem 30rem at 100% 0, var(--color-backdrop-edge), transparent 100%);
+  background-size: 100% 49rem;
   background-repeat: no-repeat;
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -259,22 +249,6 @@ input[type='checkbox'] {
 .searchbox svg {
   flex-shrink: 0;
   color: var(--color-muted);
-}
-.device-panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-rule);
-  border-radius: var(--radius-md);
-  padding: 24px;
-}
-.panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-.panel-head svg {
-  color: var(--color-accent);
 }
 .small {
   font-size: var(--text-small);
@@ -1005,9 +979,6 @@ th {
   }
   .header-actions {
     gap: 2px;
-  }
-  .device-panel {
-    padding: 20px;
   }
   .section {
     padding: 28px 0;

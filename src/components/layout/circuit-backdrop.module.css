@@ -1,0 +1,134 @@
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.corner {
+  position: absolute;
+  width: min(64vw, 55rem);
+  height: auto;
+  mask-image:
+    linear-gradient(90deg, #0007, #000e 14%, #000d 32%, #0008 58%, #0003 83%, transparent),
+    linear-gradient(180deg, #000 18%, #000c 54%, #0007 75%, transparent 100%);
+  mask-composite: intersect;
+}
+.corner[data-circuit-corner='left'] {
+  top: 0;
+  left: 0;
+}
+.corner[data-circuit-corner='right'] {
+  --current-phase: -1.4s;
+  top: clamp(0.75rem, 1.6vw, 2rem);
+  right: 0;
+  transform: scaleX(-1);
+}
+:global(body:has(.tool-page)) .corner {
+  opacity: 0.86;
+}
+.lower {
+  --current-phase: -3.4s;
+}
+.corner[data-circuit-corner='right'] .lower {
+  --current-phase: -5s;
+}
+.traces {
+  stroke: var(--color-backdrop-circuit);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.spark,
+.trail {
+  opacity: 0;
+  stroke-linecap: round;
+}
+.motionControl {
+  min-height: 44px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spark,
+  .trail {
+    animation: circuit-current 4.8s linear both;
+    stroke: currentColor;
+  }
+  .lower :is(.spark, .trail) {
+    animation-name: none;
+  }
+  :global(body:has(.home-page)) :is(.spark, .trail) {
+    animation: circuit-current 7.2s linear var(--current-phase, 0s) infinite;
+  }
+  :global(body:has([data-circuit-motion='off'])) :is(.spark, .trail) {
+    animation-name: none;
+  }
+  .spark {
+    --current-start: -4;
+    --current-end: -100;
+    stroke-width: 8;
+    stroke-dasharray: 0.01 110;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  .trail {
+    --current-start: 1;
+    --current-end: -95;
+    --current-opacity: 0.76;
+    stroke-width: 2.15;
+    stroke-dasharray: 6 110;
+  }
+}
+@keyframes circuit-current {
+  0% {
+    stroke-dashoffset: var(--current-start);
+    color: var(--color-backdrop-spark);
+    opacity: 0;
+  }
+  8%,
+  64% {
+    opacity: var(--current-opacity, 1);
+  }
+  24% {
+    color: var(--color-backdrop-spark-violet);
+  }
+  48% {
+    color: var(--color-backdrop-spark-gold);
+  }
+  76%,
+  100% {
+    stroke-dashoffset: var(--current-end);
+    color: var(--color-backdrop-spark);
+    opacity: 0;
+  }
+}
+@media (max-width: 48rem) {
+  .corner[data-circuit-corner] {
+    width: min(98vw, 41rem);
+    mask-image:
+      linear-gradient(90deg, #0006, #000b 13%, #0006 43%, #0002 66%, transparent 88%),
+      linear-gradient(180deg, #000 15%, #000a 56%, #0004 82%, transparent);
+  }
+  .corner[data-circuit-corner='left'] {
+    top: 0;
+    left: -14px;
+  }
+  .corner[data-circuit-corner='right'] {
+    top: 1.25rem;
+    right: -20px;
+  }
+  .spark {
+    stroke-width: 10;
+  }
+}
+@media (forced-colors: active) {
+  .backdrop {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .motionControl[data-circuit-motion] {
+    display: none;
+  }
+}

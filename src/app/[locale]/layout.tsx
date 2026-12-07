@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
+import { CircuitBackdrop } from '@/components/layout/circuit-backdrop';
 import '../globals.css';
 import '../interface.css';
 import { getToolSearchIndex } from '@/lib/tools/registry';
@@ -30,6 +31,7 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>
+        <CircuitBackdrop />
         <NextIntlClientProvider>
           <div className="container">
             <Header index={getToolSearchIndex(locale)} />

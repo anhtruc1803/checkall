@@ -9,7 +9,7 @@ Hướng đã được người dùng chọn ngày 23/11/2026: **bảng điều 
 - Danh mục Tiện ích chia theo Số và tiền, Văn bản, Đơn vị và ngày, QR và hình ảnh. Tên thẻ 20 px và mô tả 17 px ở cỡ chữ mặc định. Desktop dùng hai cột thẻ, còn mobile dùng một cột và đặt tên nhóm phía trên.
 - Danh mục và mục nổi bật dùng thẻ chung với icon riêng và câu mô tả ngắn VI/EN. Keyboard Tester minh họa bằng hàng phím, Tạo mã QR dùng ô mã tương phản cao, và Nén ảnh dùng hai khung cho ví dụ đổi chiều rộng. Hình minh họa dùng CSS và icon có sẵn.
 - Thiết bị: toolbar rõ ràng, vùng tương tác riêng, thông số có nhãn và đơn vị. Camera trống có hướng dẫn ngay trong vùng xem trước.
-- Trang chủ: ô tìm công cụ và lối tắt theo vấn đề xuất hiện đầu trang. Hai khối nằm cạnh nhau trên desktop và xếp theo thứ tự tìm kiếm → vấn đề trên mobile. Thẻ Thi gõ 60 giây nằm ngay sau đó, có lối vào đề và bảng tuần riêng.
+- Trang chủ đặt ô tìm công cụ cạnh thẻ Thiết bị của bạn trên desktop. Trên mobile, ô tìm nằm ngay trước thẻ thiết bị. Thẻ hiển thị trình duyệt, hệ điều hành ước đoán, màn hình theo CSS px và viewport. Mở Chi tiết để xem các thông số còn lại. Lối tắt theo vấn đề và thẻ Thi gõ 60 giây nằm ngay sau đó. Thẻ Thi gõ có lối vào đề và bảng tuần riêng.
 - Thi gõ: nhóm chọn đề, thao tác bắt đầu và đồng hồ nằm sát vùng gõ. WPM và độ chính xác đứng đầu kết quả. Tải PNG có sẵn sau lượt thi. Email chỉ xuất hiện khi người dùng mở biểu mẫu gửi bảng tuần.
 - Điều hướng: tách danh mục Kiểm tra thiết bị và liên kết Tiện ích. Mục xổ xuống dùng liên kết thường, đóng khi nhấn Esc hoặc khi focus ra ngoài. Nút tìm trên Header vẫn có phím tắt Ctrl/⌘+K.
 
@@ -17,13 +17,13 @@ Hướng đã được người dùng chọn ngày 23/11/2026: **bảng điều 
 
 Giữ nhận diện xanh, Geist Variable cho giao diện và Geist Mono Variable cho số đo. Tokens chung ở `tokens.css`; màu mới dùng OKLCH và ánh xạ riêng cho Dark/Light. Màu mẫu kiểm tra màn hình RGB và canvas đo được giữ nguyên.
 
-Nền chung của các trang dùng lưới 32 px lồng với ánh xanh ngọc và tím ở hai mép. Lớp nền mờ dần theo chiều dọc để nội dung phía dưới dễ đọc. Dark/Light dùng cường độ khác nhau, còn chế độ tương phản cao của hệ điều hành dùng nền trơn. Khung nội dung và vùng kiểm tra thiết bị dùng màu của từng công cụ.
+Nền chung dùng đường vi mạch gấp 45°, các cụm nét song song và điểm tiếp xúc tròn. Một số nhánh nối sâu hơn vào vùng bên dưới nội dung và mờ dần theo chiều ngang lẫn chiều cuộn. Trang công cụ giảm cường độ nền để nổi bật chữ và khung thử. Trang chủ chạy các chấm sáng xanh, tím và vàng theo nhịp lệch nhau trên nhánh cao và thấp. Sau khi mờ hẳn, chấm và đuôi sáng cùng chọn ngẫu nhiên một đường khác trong cùng vùng. Người dùng có thể dừng hoặc chạy lại bằng nút cạnh liên kết danh mục. Các trang khác dùng một lượt ngắn ở nhánh trên. Chế độ giảm chuyển động giữ đường mạch tĩnh, còn chế độ tương phản cao dùng nền trơn.
 
 Chữ thân bài 18 px, nhãn điều khiển 17 px và chữ phụ 16 px ở cỡ chữ mặc định. Tiêu đề dùng `clamp()` kết hợp `rem` và chiều rộng màn hình. Trên điện thoại, mô tả và thông tin phép đo chiếm toàn chiều rộng dưới hàng tiêu đề của công cụ.
 
 Thi gõ dùng ba mặt nền theo công việc của người dùng. Khung chính trung tính, đoạn mẫu có độ sáng riêng và ô nhập tách rõ khi focus. Tông tím chỉ nhấn nhẹ góc khung và đồng hồ. WPM và độ chính xác phân biệt bằng màu viền và nền nhạt.
 
-Không thêm font, ảnh nền hoặc thư viện animation. Dùng icon Lucide có sẵn; icon trang trí ẩn khỏi accessibility tree. Không dùng số liệu giả, mô phỏng waveform hoặc camera/gamepad đang hoạt động khi chưa có dữ liệu.
+Đường mạch và chấm sáng dùng chung tọa độ SVG. CSS điều khiển chuyển động và phối màu theo giao diện. Icon Lucide dùng cho điều khiển và điều hướng. Lớp nền và icon trang trí ẩn khỏi accessibility tree. Số đo và trạng thái camera, gamepad hay waveform lấy từ dữ liệu thực tế.
 
 ## Khoảng cách và trạng thái
 

@@ -1,5 +1,81 @@
 # Tiến độ Device Lab
 
+## Khôi phục nét vi mạch 45° và kéo dài nhánh — bản local, 07/12/2026
+
+Dùng lại hình học gấp 45°, cụm đường song song và điểm tiếp xúc tròn của bản góc cạnh. Nối dài một số nhánh vào phía dưới vùng nội dung. CSS làm dịu nét ở các đầu mạch trong vùng giữa và khi cuộn xuống. `src/components/layout/circuit-backdrop.tsx`, CSS Module của nền và `tokens.css` chứa thay đổi. Chấm điện đi theo nhánh mới và tiếp tục đổi đường mỗi lượt trên trang chủ.
+
+So với ảnh bản góc cạnh trước đó, Keyboard Tester ở 1.877 × 940 có thêm các nét mờ ở hai khoảng trống bên trong đã lấy mẫu. Các nét này nhạt hơn phần mạch sát mép. Dải mẫu bên trong khung thử giữ đúng màu ở cả hai theme. Đã xem thêm ảnh trang chủ 1.440 × 900 và mobile 390 × 844. Axe `color-contrast` đạt trên Keyboard Tester VI/EN ở Light và Dark. Build, lint, typecheck và quét secret đều đạt. [Bản local](http://127.0.0.1:3100/vi/keyboard/tester)
+
+`pnpm exec playwright test tests/e2e/interface.spec.ts tests/e2e/keyboard.spec.ts tests/e2e/screen.spec.ts --grep 'circuit sparks|device summary|keyboard captures|pixel patterns navigate|discovery remains usable'` đạt 20/20 trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Bộ này kiểm tra đổi nhánh, giảm chuyển động, nhận phím và vùng kiểm tra điểm ảnh.
+
+## Bố trí lại nền vi mạch dưới nội dung — bản local, 07/12/2026
+
+Vẽ lại các đường mạch thành nhánh chéo với đoạn bo nhẹ và điểm xuất phát lệch cao độ. Nhánh vươn sâu vào dưới tiêu đề và các khoảng trống, rồi mờ dần về giữa và theo chiều cuộn. Giảm cường độ nền trên trang công cụ. `src/components/layout/circuit-backdrop.tsx` và CSS Module của nền tiếp tục dùng chung tọa độ cho nét tĩnh và chấm điện đổi màu. `tokens.css` phối cường độ riêng cho hai theme.
+
+Chụp trước và sau ở 1.877 × 940 trên Keyboard Tester, 1.440 × 900 trên trang chủ và 390 × 844 trên mobile. Khi so với ảnh tắt riêng lớp vi mạch, số pixel đổi ít nhất 5 mức sáng trong hai dải mép đã lấy mẫu giảm 62% ở Dark và 64% ở Light. Khu vực trống phía dưới tiêu đề có đường mạch xuất hiện. Dải nền lấy mẫu bên trong khung thử giữ nguyên màu ở cả hai theme. Axe `color-contrast` đạt trên Keyboard Tester VI/EN ở cả Light và Dark. Build, lint, typecheck và quét secret đều đạt. [Bản local](http://127.0.0.1:3100/vi/keyboard/tester)
+
+`pnpm exec playwright test tests/e2e/interface.spec.ts tests/e2e/keyboard.spec.ts tests/e2e/screen.spec.ts --grep 'circuit sparks|device summary|keyboard captures|pixel patterns navigate|discovery remains usable'` đạt 20/20 trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Bộ này kiểm tra chấm điện đổi nhánh, giảm chuyển động, thao tác bàn phím và mẫu điểm ảnh.
+
+## Chấm điện đổi nhánh ngẫu nhiên — bản local, 07/12/2026
+
+Khi một lượt kết thúc trên trang chủ, chấm điện và đuôi sáng cùng chuyển sang một đường khác đã có trong SVG. Mỗi mép có chín nhánh trên và ba nhánh dưới. Một lượt có thể quay lại nhánh cũ sau vài lượt nhưng luôn khác lượt ngay trước. CSS vẫn điều khiển đổi màu xanh, tím và vàng, nhịp lệch, nút dừng và chế độ giảm chuyển động. Các trang công cụ vẫn chỉ có một lượt ngắn ở nhánh trên.
+
+`src/components/layout/circuit-backdrop.tsx` dùng chung dữ liệu đường mạch cho hình nền và `circuit-track-motion.tsx`. Component chỉ chọn lại khi nhận `animationiteration`. Đã quan sát hai lần đổi đường cho từng luồng trong bốn luồng bằng thời gian chạy thật trên Chromium. Chấm và đuôi sáng luôn trùng tọa độ của đường được chọn. Build production, lint, typecheck và quét secret đều đạt. [Bản local](http://127.0.0.1:3100/vi)
+
+`pnpm exec playwright test tests/e2e/interface.spec.ts tests/e2e/screen.spec.ts --grep 'circuit sparks|discovery remains usable|device summary|pixel patterns navigate'` đạt 16/16 ở Chromium, Firefox, WebKit và Chromium giả lập mobile. Bộ này xác minh đổi hai lượt liên tiếp, đồng bộ đuôi sáng, màu, nút dừng và chạy lại, chế độ giảm chuyển động, hero VI/EN và kiểm tra điểm ảnh.
+
+## Vi mạch chạy dài và đổi màu — bản local, 07/12/2026
+
+Kéo đường mạch sâu hơn qua nhóm Thi gõ và danh mục. Thêm một đường dẫn thấp ở mỗi mép. Trang chủ phát các chấm xanh, tím và vàng lệch nhịp để hiệu ứng xuất hiện lại trong lúc người dùng đang xem. Nút Dừng vi mạch và Chạy vi mạch ở cạnh liên kết danh mục điều khiển nền trang chủ bằng chuột hoặc bàn phím. Các trang khác giữ một lượt ngắn để tránh chuyển động liên tục khi đo thiết bị. Chế độ giảm chuyển động giữ đường mạch tĩnh.
+
+Thay đổi nằm ở `src/components/layout/circuit-backdrop.tsx`, CSS Module của nền, `circuit-motion-control.tsx`, trang chủ và nhãn VI/EN. Đã ghi nhận chấm hiện trong hai vòng thật trên Chromium. Ảnh ở 390 px và 1.440 px cho thấy chấm đổi màu và vệt mạch tiếp tục hiện khi cuộn xuống. [Bản local](http://127.0.0.1:3100/vi)
+
+`pnpm build`, `pnpm lint`, `pnpm typecheck`, quét secret và ba bài i18n đều đạt. Lượt E2E đầu đạt 20 ca và phát hiện nút điều khiển vẫn hiện ở chế độ giảm chuyển động. Đã tăng độ ưu tiên của quy tắc ẩn nút. Lượt kiểm tra lại với `pnpm exec playwright test tests/e2e/interface.spec.ts --grep 'circuit sparks|discovery remains usable|category shortcuts and clear search'` đạt 12/12 trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Vùng Dead Pixel giữ đúng màu RGB đen, trắng và đỏ với nền sáng và tối.
+
+## Kéo dài vi mạch và làm rõ chấm điện — bản local, 07/12/2026
+
+Nền vi mạch chung có các nhánh thưa chạy dài từ hai mép, vươn vào trang rồi mờ dần theo cả chiều ngang và chiều dọc. Mỗi bên có một chấm sáng với đuôi ngắn chạy trên đúng tọa độ đường mạch trong một lượt 4,8 giây khi tải tài liệu. Nét và chấm có màu riêng cho Light và Dark. Trên mobile, họa tiết thu vào sát mép. Chế độ giảm chuyển động giữ nền tĩnh, còn chế độ tương phản cưỡng bức dùng nền trơn. `src/components/layout/circuit-backdrop.tsx` và CSS Module dùng chung tọa độ SVG cho nét và chấm, được mount ở layout VI/EN.
+
+Build production, lint, typecheck và quét secret đạt. So ảnh tại 1.100, 2.600 và 4.800 ms xác nhận cả hai chấm di chuyển xuống trên Chromium, Firefox, WebKit và bản Chromium ở 390 px. Ở desktop 1.440 px, nét tĩnh vẫn thấy dưới mốc 780 px và khoảng giữa hai khối hero vẫn thoáng. Màu đen, trắng và đỏ của vùng kiểm tra điểm ảnh giữ đúng RGB ở cả hai theme.
+
+`pnpm exec playwright test tests/e2e/interface.spec.ts tests/e2e/screen.spec.ts --grep 'circuit sparks|studio illustration removed|discovery remains usable|device summary|pixel patterns navigate'` đạt 20/20. Các bài xác minh vị trí chấm dùng cùng tọa độ với đường mạch, tiến độ và thời điểm tắt, tùy chọn giảm chuyển động, VI/EN, thẻ thông tin thiết bị và fullscreen khi được trình duyệt hỗ trợ. [Bản local](http://127.0.0.1:3100/vi)
+
+## Gỡ Studio và thêm xung sáng vi mạch — bản local, 07/12/2026
+
+Gỡ khối minh họa Device Lab / Studio khỏi trang chủ VI/EN và dọn component, CSS, bản dịch của khối. Nền dùng lại hai mặt nạ nét mảnh. Xung sáng chạy một lượt 4,2 giây khi tải tài liệu, sáng dần rồi tắt. Chế độ giảm chuyển động giữ nền tĩnh. Chế độ tương phản cưỡng bức dùng nền trơn. Thay đổi chính nằm ở `src/app/globals.css`, `tokens.css`, trang chủ và `tests/e2e/interface.spec.ts`.
+
+Build production 136 mục, lint, typecheck và quét secret đạt. Đã loại trừ `artifacts/` khỏi phạm vi TypeScript vì bản chụp mã cũ trong thư mục này tham chiếu component Studio đã gỡ. Quét secret dùng chỉ mục Git tạm để phản ánh đúng file đã xóa trong working tree. [Bản local](http://127.0.0.1:3100/vi)
+
+`pnpm exec playwright test tests/e2e/interface.spec.ts tests/e2e/screen.spec.ts --grep 'shared circuit backdrop|studio illustration removed|discovery remains usable|device summary|pixel patterns navigate'` đạt 20/20 trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Đối chiếu ảnh tại 0, 1.300, 2.300 và 4.200 ms xác nhận vệt sáng đổi vị trí ở hai mép, vùng giữa giữ trống và khung cuối trở về nền tĩnh. Đã kiểm tra hai theme ở 390 và 1.440 px trên Chromium.
+
+## Nền vi mạch nét mảnh — bản local, 07/12/2026
+
+Dùng hai cụm đường mạch thưa, nét khoảng 1 CSS px ở kích thước desktop. Họa tiết chỉ xuất hiện ở hai góc trên và mờ dần theo chiều dọc. Trên mobile, họa tiết thu gọn về sát mép. `src/app/globals.css` định vị hai mặt nạ không lặp và `tokens.css` phối màu nền bạc, nền than. Hai tệp trong `src/app/art/` có tổng 2.953 byte, giảm từ 16.741 byte của ảnh nền lặp trước đó.
+
+Build production, lint, typecheck và quét secret đều đạt. Đối chiếu ảnh chụp trước và sau khi ẩn họa tiết trên Chromium, Firefox và WebKit xác nhận cả hai mép đều có đường mạch, vùng giữa giữ trống. Kiểm tra Chromium ở 390 px và 1.440 px với hai theme. Mẫu kiểm tra điểm ảnh giữ đúng RGB đen, trắng và đỏ. [Bản local](http://127.0.0.1:3100/vi)
+
+`pnpm exec playwright test tests/e2e/interface.spec.ts tests/e2e/screen.spec.ts --grep 'shared circuit backdrop|device summary|category shortcuts and clear search|pixel patterns navigate'` đạt 16/16 trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Bộ này kiểm tra tải hai mặt nạ, chế độ tương phản cưỡng bức khi trình duyệt hỗ trợ, tìm kiếm và thẻ Thiết bị của bạn ở VI/EN, cùng các mẫu điểm ảnh và thao tác fullscreen.
+
+## Thông tin thiết bị ở đầu trang chủ — bản local, 07/12/2026
+
+Chuyển thẻ Thiết bị của bạn lên hero, cạnh ô tìm công cụ trên desktop và ngay sau ô tìm trên mobile. Bốn mục hiển thị sẵn gồm trình duyệt, hệ điều hành ước đoán, kích thước màn hình theo CSS px và viewport. Nút Chi tiết mở tỷ lệ điểm ảnh, hướng màn hình, Refresh Rate và các khả năng trình duyệt. Refresh Rate vẫn ghi chưa đo khi chưa có kết quả từ công cụ, còn kích thước vẫn lấy trực tiếp từ trình duyệt.
+
+Thay đổi ở `src/app/[locale]/page.tsx`, `src/components/tools/device-overview.tsx`, các CSS Module của thẻ và trang chủ, cùng bộ dịch VI/EN. Giữ một thẻ ở hero và căn giữa phần minh họa ở dưới danh mục. Đã build production 136 trang và xem ảnh thực tế ở 390 px và 1.440 px cho cả hai locale. [Bản local](http://127.0.0.1:3100/vi)
+
+`pnpm lint`, `pnpm typecheck` và quét secret đạt. Vitest đạt 10/10 bài liên quan i18n, thông tin trình duyệt và capability. Playwright xác minh thẻ nằm trọn trong màn hình đầu ở khung 390 × 664, nút Chi tiết sử dụng được bằng bàn phím và Refresh Rate vẫn báo chưa đo sau khi thao tác với hình minh họa.
+
+Đã xác minh đủ 48 ca Playwright của `interface.spec.ts`, `problem-chooser.spec.ts` và `foundation.spec.ts` trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Lượt gộp đạt 42 ca. Sáu ca còn lại đạt khi chạy lại riêng sau khi cập nhật locator theo bố cục mới và xác minh lại hai ca điều hướng và capability hết thời gian ở lượt gộp. Bộ kiểm thử giữ đủ 52 công cụ, 104 trang công cụ VI/EN, kiểm tra hai theme và chữ phóng to 200%.
+
+## Nền họa tiết vi mạch — bản local, 07/12/2026
+
+Thay nền lưới bằng họa tiết vi mạch tự dựng theo mẫu tham khảo. Đường dẫn 45°, chân chip và lỗ tiếp điểm hiện rõ ở rìa. Mặt bạc cho Light và mặt than cho Dark cùng dùng `src/app/art/circuit-mask.png` (16.741 byte). CSS trong `src/app/globals.css` và `tokens.css` làm dịu họa tiết sau vùng chữ, giảm cường độ trên mobile và tắt lớp trang trí ở chế độ tương phản cưỡng bức. Texture tĩnh dùng chung toàn site.
+
+Đã đối chiếu ảnh Chromium của Trang chủ VI, Tiện ích EN trên mobile và Thi gõ VI ở hai theme. Firefox và WebKit đều vẽ được họa tiết. Mẫu điểm ảnh giữ đúng RGB đen, trắng và đỏ trên Light và Dark. Build, typecheck, lint và quét secret đạt. Lượt unit chạy song song đầu tiên có một bài Key Chatter hết thời gian. Chạy lại `pnpm test --maxWorkers=2` đạt 602/602, giữ nguyên timeout.
+
+`pnpm test:e2e tests/e2e/interface.spec.ts tests/e2e/foundation.spec.ts tests/e2e/screen.spec.ts tests/e2e/typing-public-ranking.spec.ts` đạt 64/64 trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Bộ này xác minh tải texture và đổi theme, điều hướng bằng bàn phím, 52 công cụ với 104 trang VI/EN, fullscreen khi trình duyệt hỗ trợ và các luồng bảng xếp hạng tuần trên dữ liệu thử.
+
+Bản này chạy [local](http://127.0.0.1:3100/vi) để duyệt giao diện, với bảng tuần dùng SQLite thử riêng. Đo Lighthouse và triển khai là các bước của đợt phát hành tiếp theo khi được duyệt.
+
 ## Phát hành giao diện nền kỹ thuật — 04/12/2026
 
 Đã triển khai `fa3d4d8` lên [a.ap.vn](https://a.ap.vn/vi). Nền kỹ thuật dùng chung cho toàn bộ trang, với màu riêng cho Light và Dark. Trang chủ có lối tắt Thi gõ và bảng tuần. Màn Thi gõ đặt WPM, độ chính xác và tải PNG ngay dưới bài thi. Biểu mẫu biệt danh và email xuất hiện khi người thi chọn gửi kết quả vào bảng tuần.

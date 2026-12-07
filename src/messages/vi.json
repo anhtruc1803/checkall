@@ -77,12 +77,8 @@
     "chooseDevice": "Chọn danh mục công cụ",
     "quickStart": "Kiểm tra nhanh",
     "explore": "Khám phá công cụ",
-    "liveOverview": "Thông tin từ trình duyệt",
     "clearSearch": "Xóa từ khóa tìm kiếm",
-    "filterHint": "Lọc theo nhóm hoặc danh mục",
-    "sceneAction": "Đổi ánh sáng minh họa bàn lab",
-    "sceneHint": "Chạm để bật một chút sắc màu",
-    "sceneCaption": "Góc kiểm tra thiết bị của bạn"
+    "filterHint": "Lọc theo nhóm hoặc danh mục"
   },
   "audio": "Âm thanh",
   "camera": "Camera",
@@ -126,6 +122,9 @@
   "heroTitle": "Kiểm tra thiết bị.\nHiểu từng chi tiết.",
   "heroDescription": "{count} công cụ miễn phí để kiểm tra thiết bị và làm việc hằng ngày ngay trên trình duyệt.",
   "homeDiscovery": {
+    "deviceDetails": "Chi tiết",
+    "deviceOs": "HĐH (ước đoán)",
+    "deviceScreen": "Màn hình (CSS px)",
     "title": "Kiểm tra thiết bị\nvà tiện ích",
     "navigation": "Điều hướng chính",
     "searchLabel": "Tìm theo tên công cụ hoặc vấn đề",
@@ -133,6 +132,8 @@
     "clear": "Xóa tìm kiếm nhanh",
     "noResults": "Chưa tìm thấy công cụ. Thử từ khóa ngắn hơn như “bàn phím” hoặc “đổi đơn vị”.",
     "browseAll": "Xem tất cả {count} công cụ",
+    "pauseCircuit": "Dừng vi mạch",
+    "playCircuit": "Chạy vi mạch",
     "typing": {
       "title": "Thi gõ tiếng Việt 60 giây",
       "description": "Thử tốc độ gõ, xem độ chính xác và so điểm trên bảng tuần.",

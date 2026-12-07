@@ -1,12 +1,14 @@
 'use client';
 import { useTranslations } from 'next-intl';
-import { Monitor, ShieldCheck } from 'lucide-react';
+import { ChevronDown, Monitor, ShieldCheck } from 'lucide-react';
 import { useDevice } from '@/hooks/use-device';
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { sessionMeasurements } from '@/lib/storage/session-measurements';
+import styles from './device-overview.module.css';
 export function DeviceOverview() {
   const t = useTranslations(),
     device = useDevice();
+  const [expanded, setExpanded] = useState(false);
   const refresh = useSyncExternalStore(
     sessionMeasurements.subscribe,
     sessionMeasurements.getRefresh,
@@ -14,8 +16,8 @@ export function DeviceOverview() {
   );
   const rows = [
     ['browser', device?.browser ?? '—'],
-    ['os', device?.os ?? '—'],
-    ['screenSize', device ? `${device.screenWidth} × ${device.screenHeight}` : '—'],
+    ['homeDiscovery.deviceOs', device?.os ?? '—'],
+    ['homeDiscovery.deviceScreen', device ? `${device.screenWidth} × ${device.screenHeight}` : '—'],
     ['viewportSize', device ? `${device.viewportWidth} × ${device.viewportHeight}` : '—'],
     ['dpr', device?.dpr ?? '—'],
     [
@@ -34,33 +36,39 @@ export function DeviceOverview() {
         : '—',
     ],
   ] as const;
+  const readings = rows.map(([key, value]) => (
+    <div className={styles.reading} key={key}>
+      <dt>{t(key)}</dt>
+      <dd>{value}</dd>
+    </div>
+  ));
   return (
-    <aside className="device-panel">
-      <div className="device-panel-label">
-        <span>{t('interface.liveOverview')}</span>
-        <span aria-hidden="true">DEVICE / 01</span>
+    <section className={styles.panel} aria-labelledby="home-device-title">
+      <div className={styles.header}>
+        <h2 id="home-device-title">
+          <Monitor size={21} aria-hidden="true" />
+          {t('overview')}
+        </h2>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-expanded={expanded}
+          aria-controls="home-device-details"
+          onClick={() => setExpanded((value) => !value)}
+        >
+          {t('homeDiscovery.deviceDetails')}
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
       </div>
-      <div className="panel-head">
-        <span className="device-symbol">
-          <Monitor size={29} aria-hidden="true" />
-        </span>
-        <div>
-          <h2>{t('overview')}</h2>
-          <p className="small">{t('overviewNote')}</p>
-        </div>
+      <dl className={styles.readings}>{readings.slice(0, 4)}</dl>
+      <div id="home-device-details" className={styles.details} hidden={!expanded}>
+        <dl className={styles.readings}>{readings.slice(4)}</dl>
+        <p>{t('overviewNote')}</p>
+        <p className={styles.localNote}>
+          <ShieldCheck size={16} aria-hidden="true" />
+          {t('localOnly')}
+        </p>
       </div>
-      <dl className="device-list">
-        {rows.map(([key, value]) => (
-          <div className="device-row" key={key}>
-            <dt>{t(key)}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="device-local-note">
-        <ShieldCheck size={15} aria-hidden="true" />
-        {t('localOnly')}
-      </p>
-    </aside>
+    </section>
   );
 }
