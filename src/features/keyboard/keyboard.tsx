@@ -134,7 +134,8 @@ function KeyboardWorkspace({ toolId }: { toolId: string }) {
       onCompositionEnd={onCompositionEnd}
     >
       <p className="small keyboard-capture-status" role="status" data-active={active}>
-        {t(active ? 'captureActive' : 'captureHint')}
+        <span>{t(active ? 'captureActive' : 'captureHint')}</span>
+        <span aria-hidden="true">{t('captureHint')}</span>
       </p>
       <KeyboardVisual
         rows={rows}

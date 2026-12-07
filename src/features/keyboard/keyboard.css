@@ -76,7 +76,8 @@
   line-height: 1;
 }
 .keyboard-capture-status {
-  display: inline-flex;
+  display: inline-grid;
+  grid-template-columns: 8px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
@@ -85,11 +86,18 @@
 }
 .keyboard-capture-status::before {
   content: '';
+  grid-area: 1 / 1;
   width: 8px;
   height: 8px;
-  flex-shrink: 0;
   border-radius: 50%;
   background: var(--color-muted);
+}
+.keyboard-capture-status > span {
+  grid-area: 1 / 2;
+}
+.keyboard-capture-status > span[aria-hidden='true'] {
+  /* Reserve the hint's height so losing focus does not move pointer targets. */
+  visibility: hidden;
 }
 .keyboard-capture-status[data-active='true']::before {
   background: var(--color-accent);
