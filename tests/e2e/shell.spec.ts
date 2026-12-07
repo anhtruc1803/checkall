@@ -3,7 +3,13 @@ import { publishedTools as tools } from '../../src/lib/tools/registry';
 test('homepage, discovery and locale-preserving navigation', async ({ page }) => {
   await page.goto('/vi');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Kiểm tra thiết bị');
-  await expect(page.getByText('Chưa đo', { exact: true })).toBeVisible();
+  const deviceOverview = page.getByRole('region', { name: 'Thiết bị của bạn', exact: true });
+  const deviceDetails = deviceOverview.getByRole('button', { name: 'Chi tiết', exact: true });
+  const refreshStatus = deviceOverview.getByText('Chưa đo', { exact: true });
+  await expect(refreshStatus).toBeHidden();
+  await deviceDetails.click();
+  await expect(refreshStatus).toBeVisible();
+  await deviceDetails.click();
   await page.getByRole('textbox', { name: 'Tìm kiếm công cụ' }).fill('ppi');
   await expect(page.locator('.catalog-item')).toHaveCount(1);
   await page.locator('.catalog-item').click();
@@ -25,9 +31,7 @@ test('theme persists and mobile layout fits', async ({ page }) => {
     );
   }
 });
-test('all 104 published tool routes have localized content', async ({
-  request,
-}) => {
+test('all 104 published tool routes have localized content', async ({ request }) => {
   expect(tools.filter((tool) => tool.phase === 1)).toHaveLength(21);
   expect(tools).toHaveLength(52);
   test.setTimeout(180000);

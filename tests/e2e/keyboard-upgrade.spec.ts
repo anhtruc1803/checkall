@@ -62,7 +62,11 @@ test('chatter keeps cumulative native-event totals when its 200-event log is tru
   const cells = page.locator('[data-chatter] tbody tr[data-code=KeyA] td');
   await expect(cells.nth(1)).toHaveText('120');
   await expect(cells.nth(4)).toHaveText('119');
-  await page.getByText('Expand/collapse event list', { exact: true }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.keyboard-capture')).toHaveAttribute('data-active', 'false');
+  const eventLog = page.locator('.keyboard-log details');
+  await eventLog.getByText('Expand/collapse event list', { exact: true }).click();
+  await expect(eventLog).toHaveJSProperty('open', true);
   await expect(page.locator('.keyboard-event-table tbody tr')).toHaveCount(200);
   await page.getByRole('button', { name: 'Clear event log', exact: true }).click();
   await expect(page.locator('.keyboard-event-table tbody tr')).toHaveCount(0);
