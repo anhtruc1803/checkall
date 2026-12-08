@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { toolMetadataCopy } from '../../src/lib/seo/copy';
 import { publishedTools } from '../../src/lib/tools/registry';
 import vi from '../../src/messages/vi.json';
 import en from '../../src/messages/en.json';
@@ -18,7 +19,7 @@ test('all 52 tools retain localized guidance and SEO without duplicated FAQ or i
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(copy.name);
       await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         'content',
-        copy.description,
+        toolMetadataCopy[tool.id]?.[locale].description ?? copy.description,
       );
       const info = page.locator('.info-grid');
       for (const field of ['instructions', 'method', 'limitations'] as const)

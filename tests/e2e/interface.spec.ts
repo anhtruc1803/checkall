@@ -237,9 +237,13 @@ test('main navigation separates devices and utilities and supports keyboard dism
       .getByRole('navigation', { name: en.homeDiscovery.navigation })
       .getByRole('link', { name: en.utilities }),
   ).toHaveAttribute('aria-current', 'page');
-  await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: en.searchLabel });
   const dialogInput = dialog.getByRole('textbox');
+  await page.getByRole('button', { name: `${en.searchLabel} ⌘K`, exact: true }).click();
+  await expect(dialogInput).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await page.keyboard.press('Control+k');
   await expect(dialogInput).toBeFocused();
   await dialogInput.fill('percentage');
   await expect(dialog.locator('a[href="/en/utilities/percentage"]')).toBeVisible();
