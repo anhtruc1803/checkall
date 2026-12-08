@@ -1,5 +1,17 @@
 # Kiểm thử
 
+## SEO Milestone 1 — 08/12/2026
+
+`tests/e2e/seo.spec.ts` kiểm tra tám trang ưu tiên VI/EN có title và description riêng, canonical trỏ đúng URL, HTML có đủ ba giá trị `hreflang` và HTTP header hết khai báo trùng. Bài thi gõ có tham số `challenge` vẫn trỏ canonical về trang chính. Bài kiểm tra cả 126 URL trong sitemap, xác nhận cặp VI/EN và `x-default` đều trỏ vào sitemap, đồng thời loại trang quản trị và URL tham số khỏi danh sách.
+
+Local đạt build, typecheck, lint và quét secret. Lượt chạy E2E có 23/24 bài đạt, gồm bốn cấu hình SEO, 104 route và các bài bảng tuần. Bài điều hướng PPI trên Chromium vượt thời gian chờ một lần và đạt ba lượt khi chạy riêng. Một bài unit Key Chatter vượt thời gian chờ ở lượt chạy đồng thời, sau đó cả 27 bài trong file đạt khi chạy riêng. Ngưỡng thời gian chờ trong bộ kiểm thử được giữ nguyên.
+
+CI đầu có 589 bài E2E đạt, 5 lỗi và 6 bài bỏ qua. Bốn cấu hình của bài kiểm tra 52 công cụ vẫn dùng mô tả trong giao diện làm giá trị kỳ vọng cho thẻ SEO. Một lượt WebKit gửi phím tắt tìm kiếm vừa sau đổi ngôn ngữ, trước khi header sẵn sàng nhận phím. Commit `bd74f6a` chỉ sửa hai file kiểm thử. Bài nội dung đối chiếu đúng mô tả mới và vẫn kiểm tra đầy đủ hướng dẫn. Bài điều hướng kiểm tra thao tác mở bằng nút, đóng bằng Escape, mở lại bằng `Control+K` và kiểm tra focus. Cả tám lượt chạy lại đạt trên Chromium, Firefox, WebKit và Chromium giả lập mobile. [Lượt CI đầu](https://github.com/anhtruc1803/checkall/actions/runs/48023197325) · [Bản sửa kiểm thử](https://github.com/anhtruc1803/checkall/commit/bd74f6aa8fc6365f5f60f7b4a1456c16412e5eb7)
+
+CI sạch trên `bd74f6a` đạt build, lint, typecheck, quét secret, 602 bài unit/tích hợp trên 48 file, 594 bài E2E và Docker smoke. Sáu bài Permissions Policy trên Firefox và WebKit bỏ qua theo hỗ trợ của trình duyệt đối với Gamepad, Microphone và Camera. [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/48030378267)
+
+Ứng viên `8a18f24` qua kiểm thử container bằng bản sao SQLite trước khi chuyển. Kiểm thử sau triển khai xác nhận metadata của tám trang, `robots.txt`, sitemap 126 URL, chuyển hướng cũ `308`, đủ 52 công cụ và 104 trang VI/EN. Chromium trên HTTPS xác nhận bảng tuần VI/EN, hai khổ PNG, khách bị chặn ở API quản trị và email vắng mặt trong API công khai. Chromium giả lập mobile mở nhật ký Key Chatter ngay từ vùng thu phím và thấy 200 hàng. Các phép thử ghi điểm, chốt tuần và xóa kỳ chạy trên dữ liệu kiểm thử. [Trang đang chạy](https://a.ap.vn/vi)
+
 ## Nghiệm thu nền vi mạch 45° — 07/12/2026
 
 CI Linux đầu tiên trên commit ứng dụng `cdeb88d` đạt lint, typecheck, quét secret, build, 602 bài unit/tích hợp và Docker smoke. E2E có 585 bài đạt, 5 lỗi và 6 bài bỏ qua. Bốn lỗi thuộc một kịch bản trang chủ vẫn tìm trạng thái Refresh Rate bên ngoài mục **Chi tiết**. Lỗi còn lại xuất hiện trên Chromium giả lập mobile khi mở nhật ký Key Chatter trong lúc vùng thu phím còn hoạt động. [Lượt CI đầu](https://github.com/anhtruc1803/checkall/actions/runs/47787369782)

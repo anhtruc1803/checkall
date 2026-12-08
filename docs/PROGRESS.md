@@ -1,5 +1,13 @@
 # Tiến độ Device Lab
 
+## Đã phát hành SEO Milestone 1 — 08/12/2026
+
+a.ap.vn đang phục vụ commit `8a18f24`. Trang chủ, Kiểm tra bàn phím, Tốc độ gõ tiếng Việt và Key Chatter có title và mô tả SEO riêng cho VI/EN trong `src/lib/seo/copy.ts`. `src/lib/seo/metadata.ts` và `src/app/sitemap.ts` dùng chung URL thay thế trực tiếp. Cấu hình Next Intl trong `src/lib/i18n/routing.ts` bỏ HTTP header `Link` khai báo `hreflang` trùng. `x-default` trỏ thẳng vào bản VI tương ứng. URL đề thi dùng canonical của trang Thi gõ để gộp tín hiệu tìm kiếm, còn liên kết đề vẫn mở đúng chế độ. [Commit ứng dụng](https://github.com/anhtruc1803/checkall/commit/8a18f240a670422bfa04295af458fd0ea7e93615)
+
+CI Linux đạt build, lint, typecheck, quét secret, 602 bài unit/tích hợp, 594 bài E2E và Docker smoke. Lighthouse mobile trước khi chuyển đạt median Performance 99–100 và SEO 100 trên tám trang, qua 48 lượt đo. HTTPS xác minh đủ 52 công cụ, 104 trang VI/EN, 126 URL sitemap, chuyển hướng tên miền cũ và bảng tuần. [Kết quả kiểm thử](TESTING.md) · [Số đo](PERFORMANCE.md) · [Triển khai](DEPLOYMENT.md)
+
+Cần quyền Google Search Console để xác minh lập chỉ mục, canonical do Google chọn và tình trạng chuyển địa chỉ. Khi có dữ liệu, lưu đường cơ sở theo URL và truy vấn bằng lượt hiển thị, lượt nhấp, CTR và vị trí trung bình để đánh giá hiệu quả của Milestone 1.
+
 ## Đã phát hành nền vi mạch 45° — 08/12/2026
 
 a.ap.vn phục vụ commit `be52d2c` từ `main`. Nền vi mạch gấp 45° nối sâu dưới nội dung rồi mờ dần. Trang chủ có nút dừng chấm điện và thẻ thông tin thiết bị trong hero. Khi kiểm thử trước phát hành, đã sửa vùng trạng thái bàn phím để nhật ký Key Chatter mở được ngay khi bấm từ phiên đang thu phím. Các thay đổi chính nằm trong `src/components/layout/circuit-backdrop.tsx`, CSS Module của nền, `src/components/tools/device-overview.tsx`, `src/features/keyboard/keyboard.tsx` và `src/features/keyboard/keyboard.css`. [Trang chủ](https://a.ap.vn/vi) · [Commit phát hành](https://github.com/anhtruc1803/checkall/commit/be52d2c767e058583920bb4aacfeb681f73db927)

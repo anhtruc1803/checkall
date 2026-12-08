@@ -1,5 +1,13 @@
 # Triển khai và vận hành
 
+## Phát hành SEO Milestone 1 — 08/12/2026
+
+Production chạy ứng dụng `8a18f240a670422bfa04295af458fd0ea7e93615`, image `device-lab:seo-milestone-1-8a18f24-20261208`. ID image là `sha256:b8ee05e6a07514ba9229652b603cdd1fe37695afa8f9eb89aace58c6f3a61985`. SHA-256 gói `git archive` là `f83aa68d38bca71c302398aff4233b8d9f70d82baab4b4d504566414027ec017`. Commit CI `bd74f6a` khác ứng viên ở hai file E2E. Phần mã và cấu hình dùng khi chạy khớp ứng viên đã đo Lighthouse. [Mã ứng dụng](https://github.com/anhtruc1803/checkall/commit/8a18f240a670422bfa04295af458fd0ea7e93615) · [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/48030378267) · [Lighthouse](https://github.com/anhtruc1803/checkall/actions/runs/48023247324)
+
+Trước khi chuyển, container ứng viên được kiểm tra bằng bản sao SQLite trong volume riêng. Khi chuyển, tạo và xác minh bản sao SQLite trực tuyến tại `/opt/device-lab/backups/seo-milestone-1-8a18f24/pre-cutover.sqlite` với quyền `0600`. Bản production dùng tiếp cùng volume và cơ sở dữ liệu bảng tuần, schema 1. `PRAGMA quick_check` trả `ok`, có một tuần đang mở và quản trị đọc được các tuần đã chốt. Giữ image và thư mục bản `angular-circuit-be52d2c` cùng `shared/nginx.conf.before-seo-milestone-1-8a18f24` để quay lại. Khi khôi phục ứng dụng, giữ volume hiện tại để bảo toàn điểm phát sinh sau phát hành.
+
+HTTPS `/api/health` trả 200 và header `X-Device-Lab-Release: 8a18f24`. App healthy, Node.js chỉ lắng nghe trên mạng Docker nội bộ, Nginx qua kiểm tra cấu hình. Lượt xác minh ghi nhận 0 dòng lỗi trong log app và Nginx. Kiểm tra trực tiếp origin và HTTPS công khai cùng xác nhận tám trang có metadata mới, `hreflang` thống nhất, sitemap 126 URL và robots.txt trỏ sitemap đúng. Tên miền cũ vẫn chuyển `308` và giữ đường dẫn cùng tham số đề thi. [Trang đang chạy](https://a.ap.vn/vi)
+
 ## Phát hành nền vi mạch 45° — 08/12/2026
 
 Ứng dụng production dùng commit `be52d2c767e058583920bb4aacfeb681f73db927` và image `device-lab:angular-circuit-be52d2c-20261207`. ID image là `sha256:15b22bd2e11734c5763012bcc4ddba1f0e87549afd2a1685fcfc150814832137`. SHA-256 gói `git archive` là `9c34776c80d78b36d6e2ab3642f019c4a8994393e67871a0973aae5a4e63f6e2`. [Commit ứng dụng](https://github.com/anhtruc1803/checkall/commit/be52d2c767e058583920bb4aacfeb681f73db927)

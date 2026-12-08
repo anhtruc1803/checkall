@@ -1,5 +1,22 @@
 # Hiệu năng và kết quả đo
 
+## SEO Milestone 1 — Lighthouse mobile trước triển khai, 08/12/2026
+
+So sánh bản đang phục vụ `be52d2c` với ứng viên `8a18f24` trong cùng job Linux. Đo ba lần trên từng trang của mỗi bản, tổng 48 lượt với profile Chromium mới cho từng lượt. Các lượt xác minh đúng trang, không thấy script ngoài origin và xác nhận API bảng tuần ở cả 12 lượt Thi gõ. Bảng ghi median theo trang. [Báo cáo HTML và JSON](https://github.com/anhtruc1803/checkall/actions/runs/48023247324)
+
+| Trang | Performance trước → sau | FCP và LCP sau (ms) | TBT sau (ms) | CLS sau |
+| --- | ---: | ---: | ---: | ---: |
+| Trang chủ VI | 100 → 100 | 1.213 | 67,0 | 0,0220 |
+| Trang chủ EN | 100 → 100 | 1.211 | 68,5 | 0,0003 |
+| Kiểm tra bàn phím VI | 100 → 100 | 1.211 | 60,5 | 0,0153 |
+| Kiểm tra bàn phím EN | 100 → 100 | 1.211 | 62,5 | 0,0006 |
+| Thi gõ VI | 100 → 100 | 1.212 | 58,5 | 0,0153 |
+| Thi gõ EN | 100 → 100 | 1.210 | 53,5 | 0,0007 |
+| Key Chatter VI | 100 → 100 | 1.212 | 64,5 | 0,0153 |
+| Key Chatter EN | 99 → 99 | 1.210 | 108,5 | 0,0004 |
+
+Median Accessibility, Best Practices và SEO đạt 100 trên tám trang ứng viên. JavaScript truyền giữ nguyên theo trang, từ 203.734 đến 229.726 byte. Font truyền từ 54.008 đến 110.425 byte. Các lượt đo ghi nhận 0 byte ảnh tải riêng. Kết quả Lighthouse phản ánh điều kiện lab. Theo dõi khả năng lập chỉ mục và lưu lượng tìm kiếm bằng Google Search Console khi có quyền truy cập.
+
 ## Nền vi mạch 45° — Lighthouse mobile trước triển khai, 07/12/2026
 
 Đo production `fa3d4d8` và bản phát hành `be52d2c` trong cùng job Linux. Mỗi trang có ba lượt ở mỗi bản, tổng **48 lượt** trên tám trang đại diện. Mỗi lượt dùng một profile Chromium mới và xác minh đúng trang, không có script ngoài origin. Cả 12 lượt Thi gõ xác minh API bảng tuần đang bật. Đây là lượt đo sau bản sửa Key Chatter. [Báo cáo và artifact Lighthouse](https://github.com/anhtruc1803/checkall/actions/runs/47795263745)
