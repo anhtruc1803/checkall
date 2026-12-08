@@ -13,14 +13,15 @@ import { HomeToolSearch } from '@/components/tools/home-tool-search';
 import styles from '@/components/tools/home-discovery.module.css';
 import { categories, publishedTools as tools, getToolSearchIndex } from '@/lib/tools/registry';
 import type { Locale } from '@/lib/i18n/routing';
+import { homeMetadataCopy } from '@/lib/seo/copy';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { typingChallengeIds } from '@/lib/typing/competition';
 import { typingLeaderboardAnchor } from '@/lib/typing/leaderboard';
 import { toolHref } from '@/lib/tools/search';
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
-  const t = await getTranslations({ locale });
-  return pageMetadata(locale, '', t('tagline'), t('heroDescription', { count: tools.length }));
+  const { title, description } = homeMetadataCopy[locale];
+  return pageMetadata(locale, '', title, description);
 }
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;

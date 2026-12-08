@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ChevronRight, ShieldCheck, ArrowRight } from 'lucide-react';
 import { publishedTools as tools, findTool, toolHref } from '@/lib/tools/registry';
 import type { Locale } from '@/lib/i18n/routing';
+import { toolMetadataCopy } from '@/lib/seo/copy';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { ToolArtwork, ToolIcon } from '@/components/tools/tool-visual';
 import { ToolNavigation } from '@/components/tools/tool-navigation';
@@ -20,11 +21,13 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   const { locale, category, slug } = await params;
   const tool = findTool(category, slug);
   if (!tool) return {};
+  const copy = tool.copy[locale];
+  const metadata = toolMetadataCopy[tool.id]?.[locale];
   return pageMetadata(
     locale,
     `/${category}/${slug}`,
-    tool.copy[locale].name,
-    tool.copy[locale].description,
+    metadata?.title ?? copy.name,
+    metadata?.description ?? copy.description,
   );
 }
 export default async function ToolPage({ params }: { params: Promise<Params> }) {

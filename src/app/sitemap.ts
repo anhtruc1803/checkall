@@ -1,8 +1,8 @@
 import type { MetadataRoute } from 'next';
 import { publishedTools as tools, categories } from '@/lib/tools/registry';
 import { routing } from '@/lib/i18n/routing';
+import { localizedPageUrls } from '@/lib/seo/metadata';
 export default function sitemap(): MetadataRoute.Sitemap {
-  const site = (process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
   const paths = [
     '',
     '/privacy',
@@ -11,12 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((tool) => tool.status === 'published' && tool.seo.index)
       .map((tool) => `/${tool.category}/${tool.slug}`),
   ];
-  return paths.flatMap((path) =>
-    routing.locales.map((locale) => ({
-      url: `${site}/${locale}${path}`,
-      alternates: { languages: { vi: `${site}/vi${path}`, en: `${site}/en${path}` } },
+  return paths.flatMap((path) => {
+    const languages = localizedPageUrls(path);
+    return routing.locales.map((locale) => ({
+      url: languages[locale],
+      alternates: { languages },
       changeFrequency: 'monthly' as const,
       priority: path === '' ? 1 : 0.7,
-    })),
-  );
+    }));
+  });
 }

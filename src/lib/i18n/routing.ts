@@ -4,5 +4,7 @@ export const routing = defineRouting({
   defaultLocale: 'vi',
   localeDetection: false,
   localePrefix: 'always',
+  // Page metadata and the sitemap share the canonical language URLs.
+  alternateLinks: false,
 });
 export type Locale = (typeof routing.locales)[number];
