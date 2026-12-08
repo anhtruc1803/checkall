@@ -1,5 +1,13 @@
 # Tiến độ Device Lab
 
+## Đã phát hành nền vi mạch 45° — 08/12/2026
+
+a.ap.vn phục vụ commit `be52d2c` từ `main`. Nền vi mạch gấp 45° nối sâu dưới nội dung rồi mờ dần. Trang chủ có nút dừng chấm điện và thẻ thông tin thiết bị trong hero. Khi kiểm thử trước phát hành, đã sửa vùng trạng thái bàn phím để nhật ký Key Chatter mở được ngay khi bấm từ phiên đang thu phím. Các thay đổi chính nằm trong `src/components/layout/circuit-backdrop.tsx`, CSS Module của nền, `src/components/tools/device-overview.tsx`, `src/features/keyboard/keyboard.tsx` và `src/features/keyboard/keyboard.css`. [Trang chủ](https://a.ap.vn/vi) · [Commit phát hành](https://github.com/anhtruc1803/checkall/commit/be52d2c767e058583920bb4aacfeb681f73db927)
+
+CI Linux đạt `pnpm typecheck`, `pnpm lint`, `node scripts/scan-secrets.mjs`, `pnpm build`, 602 bài unit/tích hợp, 590 bài E2E và Docker smoke. Sáu bài Permissions Policy bỏ qua theo khả năng Firefox và WebKit. Đo Lighthouse mobile trước khi chuyển đạt median 100/100 trên tám trang của cả hai bản, qua 48 lượt. [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/47795221194) · [Số đo thực tế](PERFORMANCE.md)
+
+Sau khi chuyển, healthcheck HTTPS trả 200. Origin xác minh đủ 52 công cụ và 104 trang VI/EN. Kiểm tra public xác minh bảng tuần, tải PNG và quyền quản trị. SQLite vẫn có một tuần đang mở và vượt qua kiểm tra tính toàn vẹn. Chi tiết, bằng chứng và quy trình khôi phục được lưu trong [tài liệu triển khai](DEPLOYMENT.md) và [tài liệu kiểm thử](TESTING.md).
+
 ## Khôi phục nét vi mạch 45° và kéo dài nhánh — bản local, 07/12/2026
 
 Dùng lại hình học gấp 45°, cụm đường song song và điểm tiếp xúc tròn của bản góc cạnh. Nối dài một số nhánh vào phía dưới vùng nội dung. CSS làm dịu nét ở các đầu mạch trong vùng giữa và khi cuộn xuống. `src/components/layout/circuit-backdrop.tsx`, CSS Module của nền và `tokens.css` chứa thay đổi. Chấm điện đi theo nhánh mới và tiếp tục đổi đường mỗi lượt trên trang chủ.

@@ -1,5 +1,15 @@
 # Triển khai và vận hành
 
+## Phát hành nền vi mạch 45° — 08/12/2026
+
+Ứng dụng production dùng commit `be52d2c767e058583920bb4aacfeb681f73db927` và image `device-lab:angular-circuit-be52d2c-20261207`. ID image là `sha256:15b22bd2e11734c5763012bcc4ddba1f0e87549afd2a1685fcfc150814832137`. SHA-256 gói `git archive` là `9c34776c80d78b36d6e2ab3642f019c4a8994393e67871a0973aae5a4e63f6e2`. [Commit ứng dụng](https://github.com/anhtruc1803/checkall/commit/be52d2c767e058583920bb4aacfeb681f73db927)
+
+Trước khi chuyển production, CI Linux sạch đạt 602 bài unit/tích hợp, 590 bài E2E và Docker smoke. Lighthouse mobile đo 48 lượt trên tám trang đại diện, median 100/100 trên cả tám trang của ứng viên. Container ứng viên trên VPS dùng volume và bản sao SQLite riêng để xác minh nền vi mạch, thẻ thiết bị, 52 công cụ, 104 trang VI/EN, 126 URL sitemap và quyền truy cập bảng tuần. [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/47795221194) · [Lighthouse mobile](https://github.com/anhtruc1803/checkall/actions/runs/47795263745)
+
+Đã tạo và kiểm tra bản sao SQLite trực tuyến tại `/opt/device-lab/backups/angular-circuit-be52d2c/pre-cutover.sqlite` với quyền `0600`. Ứng dụng tiếp tục dùng volume `device-lab_typing-leaderboard`, file dữ liệu hiện có và schema 1. Sau khi chuyển, `PRAGMA quick_check` trả `ok`, có một tuần đang mở và quản trị đọc được các tuần đã chốt. Giữ image và thư mục bản `site-backdrop-fa3d4d8` cùng cấu hình `shared/nginx.conf.before-angular-circuit-be52d2c` để khôi phục. Chuyển bản ứng dụng về image trước bằng Compose, nạp lại cấu hình Nginx trước đó và giữ volume hiện tại để bảo toàn điểm phát sinh sau phát hành.
+
+HTTPS `/api/health` trả 200 với `X-Device-Lab-Release: be52d2c`. Container healthy, cổng Node.js chỉ dùng nội bộ Docker, cấu hình Nginx hợp lệ. Log ứng dụng và Nginx có 0 dòng lỗi trong lượt xác minh. Playwright kiểm tra bảng tuần theo đề, email được giữ riêng, API quản trị chặn khách, tải hai khổ PNG và mở trực tiếp nhật ký Key Chatter trên Chromium giả lập mobile. Phiên xác minh không gửi điểm thử lên bảng công khai. [Trang đang chạy](https://a.ap.vn/vi)
+
 ## Phát hành nền kỹ thuật và giao diện Thi gõ — 04/12/2026
 
 Ứng dụng production dùng commit `fa3d4d85cf59466fa8ebcca921765c64a8cc414d` và image `device-lab:site-backdrop-fa3d4d8-20261204`. ID image là `sha256:59c062330fa9b2783d09df780833ea102577f29a05adb92dbe8b0caf21793e86`. SHA-256 gói `git archive` là `d489e8182b95579225221126ebcf6c02b8d05d8fab9b23d9ae6ea5727e3687b5`. [Commit ứng dụng](https://github.com/anhtruc1803/checkall/commit/fa3d4d85cf59466fa8ebcca921765c64a8cc414d)

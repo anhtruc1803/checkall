@@ -1,5 +1,17 @@
 # Kiểm thử
 
+## Nghiệm thu nền vi mạch 45° — 07/12/2026
+
+CI Linux đầu tiên trên commit ứng dụng `cdeb88d` đạt lint, typecheck, quét secret, build, 602 bài unit/tích hợp và Docker smoke. E2E có 585 bài đạt, 5 lỗi và 6 bài bỏ qua. Bốn lỗi thuộc một kịch bản trang chủ vẫn tìm trạng thái Refresh Rate bên ngoài mục **Chi tiết**. Lỗi còn lại xuất hiện trên Chromium giả lập mobile khi mở nhật ký Key Chatter trong lúc vùng thu phím còn hoạt động. [Lượt CI đầu](https://github.com/anhtruc1803/checkall/actions/runs/47787369782)
+
+Commit `9a9b4bf` cập nhật bài trang chủ để xác nhận trạng thái Refresh Rate mặc định ẩn, rồi mở **Chi tiết** để đọc trạng thái. Bài Key Chatter tạm thoát vùng thu phím bằng Escape để xác minh độc lập giới hạn 200 sự kiện và số liệu tích lũy. Đối chiếu thao tác bấm trực tiếp trên Chromium giả lập mobile cho thấy bản `fa3d4d8` mở nhật ký ở 4/4 lượt, còn `cdeb88d` trượt ở 8/8 lượt. Khi mất focus, vùng trạng thái cao thêm khoảng 51 px và đẩy đích bấm xuống giữa sự kiện nhấn và thả. [Diff kiểm thử](https://github.com/anhtruc1803/checkall/commit/9a9b4bfb3326c56297a7a82794e735475365b16c)
+
+Commit `be52d2c` giữ chiều cao vùng trạng thái giữa hai trạng thái thu phím và khôi phục kiểm thử mở nhật ký trực tiếp bằng chuột. Bài xác nhận vùng thu tự thoát, nhật ký mở, hiển thị đủ 200 hàng và giữ đúng thống kê sau khi xóa nhật ký. Tám lượt kiểm thử local đạt trên Chromium, Firefox, WebKit và Chromium giả lập mobile. [Bản sửa](https://github.com/anhtruc1803/checkall/commit/be52d2c767e058583920bb4aacfeb681f73db927)
+
+CI sạch trên đúng commit `be52d2c` đạt typecheck, lint, quét secret, build 136 mục, 602 bài unit/tích hợp trên 48 file và 590 bài E2E trên bốn cấu hình. Sáu bài kiểm tra Permissions Policy của Gamepad, Microphone và Camera bỏ qua trên Firefox và WebKit theo hỗ trợ của browser. Docker smoke đạt kiểm tra build, healthcheck, Nginx, VI/EN, restart/shutdown và dữ liệu bảng tuần. [Kết quả CI](https://github.com/anhtruc1803/checkall/actions/runs/47795221194)
+
+Sau khi phát hành ngày 08/12/2026, origin xác minh đủ 52 công cụ, 104 trang VI/EN, sitemap 126 URL và SQLite toàn vẹn. Chromium qua HTTPS công khai xác minh nền vi mạch, bảng tuần, cả hai kích thước PNG và API quản trị trả 401 khi chưa xác thực. Chromium giả lập mobile mở nhật ký Key Chatter từ vùng thu đang hoạt động và thấy đúng 200 hàng. Các thao tác ghi thử của bảng hạng dùng dữ liệu kiểm thử cô lập. [HTTPS công khai](https://a.ap.vn/vi)
+
 ## Nghiệm thu phát hành giao diện nền kỹ thuật — 04/12/2026
 
 CI Linux sạch chạy commit `fa3d4d8` qua `pnpm lint`, `pnpm typecheck`, quét secret, `pnpm build`, `pnpm test` và bộ Playwright đầy đủ. Kết quả 602 bài unit/tích hợp và 586 bài E2E đạt, không có bài E2E lỗi hoặc phải thử lại để đạt. Bốn cấu hình gồm Chromium, Firefox, WebKit và Chromium giả lập mobile. Sáu bài Permissions Policy của Gamepad, Microphone và Camera bỏ qua trên Firefox và WebKit theo khả năng hỗ trợ. [Log và kết quả CI](https://github.com/anhtruc1803/checkall/actions/runs/47286741601)

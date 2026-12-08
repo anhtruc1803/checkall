@@ -1,5 +1,22 @@
 # Hiệu năng và kết quả đo
 
+## Nền vi mạch 45° — Lighthouse mobile trước triển khai, 07/12/2026
+
+Đo production `fa3d4d8` và bản phát hành `be52d2c` trong cùng job Linux. Mỗi trang có ba lượt ở mỗi bản, tổng **48 lượt** trên tám trang đại diện. Mỗi lượt dùng một profile Chromium mới và xác minh đúng trang, không có script ngoài origin. Cả 12 lượt Thi gõ xác minh API bảng tuần đang bật. Đây là lượt đo sau bản sửa Key Chatter. [Báo cáo và artifact Lighthouse](https://github.com/anhtruc1803/checkall/actions/runs/47795263745)
+
+| Trang | Performance trước → sau | FCP/LCP sau (ms) | TBT sau (ms) | CLS sau |
+| --- | ---: | ---: | ---: | ---: |
+| Trang chủ VI | 100 → 100 | 1.215 | 73,5 | 0,0220 |
+| Trang chủ EN | 100 → 100 | 1.213 | 66,5 | 0,0003 |
+| Tiện ích VI | 100 → 100 | 1.062 | 58,0 | 0,0142 |
+| Tiện ích EN | 100 → 100 | 1.062 | 60,5 | 0,0002 |
+| Kiểm tra bàn phím VI | 100 → 100 | 1.211 | 61,5 | 0,0153 |
+| Kiểm tra bàn phím EN | 100 → 100 | 1.212 | 54,0 | 0,0006 |
+| Thi gõ VI | 100 → 100 | 1.213 | 65,0 | 0,0153 |
+| Thi gõ EN | 100 → 100 | 1.211 | 58,0 | 0,0007 |
+
+Cả tám trang của bản phát hành đạt median 100 cho Performance, Accessibility, Best Practices và SEO. Tổng JavaScript truyền là 203.734 byte ở Trang chủ và Tiện ích, 218.501 byte ở Kiểm tra bàn phím và 229.726 byte ở Thi gõ. Lượng font truyền theo trang từ 54.008 đến 110.425 byte. SVG của nền được nhúng trong tài liệu và Lighthouse ghi nhận 0 byte ảnh tải riêng. Đây là số đo lab trước triển khai, trong phạm vi tám trang đã đo.
+
 ## Nền kỹ thuật dùng chung — Lighthouse trước chuyển, 04/12/2026
 
 So sánh production `25d2920` với ứng viên `fa3d4d8` trên cùng runner Linux. Ba lượt mobile mỗi trang ở mỗi bản, tổng **36 lượt sạch** với profile Chromium mới. Cả 12 lượt trên trang đề thi xác minh API bảng hạng đang bật. Lighthouse xác minh đúng trang và ghi nhận 0 script bên ngoài trong bộ đo. [Báo cáo và artifact](https://github.com/anhtruc1803/checkall/actions/runs/47286741472)
