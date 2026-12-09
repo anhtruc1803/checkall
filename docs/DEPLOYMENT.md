@@ -1,5 +1,13 @@
 # Triển khai và vận hành
 
+## Phát hành SEO Milestone 2 — 09/12/2026
+
+Production chạy `c3ad1d25c78ec5c00d2cbf04dc8d267e04807115`, image `device-lab:seo-milestone-2-c3ad1d2-20261209`. ID image là `sha256:f2d20824f477372998268130b7c3543e1a5dd263922fe1d17955cf90ed295d8c`. SHA-256 gói `git archive` là `443291d467201b89d98318d9db52efe78d92a6c43aa4c47c1ed5f24032e5fe0e`. Trước khi chuyển, đúng commit này đạt CI sạch, hai bộ Lighthouse và kiểm thử VPS bằng bản sao SQLite trong volume riêng. [Mã phát hành](https://github.com/anhtruc1803/checkall/commit/c3ad1d25c78ec5c00d2cbf04dc8d267e04807115) · [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/48208067629)
+
+Đã tạo và xác minh bản sao SQLite trực tuyến tại `/opt/device-lab/backups/seo-milestone-2-c3ad1d2/pre-cutover.sqlite` với quyền `0600`. Bản mới dùng tiếp cơ sở dữ liệu bảng tuần, volume hiện có và schema 1. `PRAGMA quick_check` trả `ok` và có một tuần đang mở. Giữ image và thư mục bản `seo-milestone-1-8a18f24` cùng `shared/nginx.conf.before-seo-milestone-2-c3ad1d2` để khôi phục. Nếu cần chuyển ngược ứng dụng, giữ volume để bảo toàn điểm mới.
+
+HTTPS `/api/health` trả 200 với `X-Device-Lab-Release: c3ad1d2`. Container healthy, Node.js chỉ dùng mạng Docker nội bộ và cấu hình Nginx hợp lệ. Lượt xác minh ghi nhận 0 dòng lỗi trong log app và Nginx. Origin và HTTPS công khai đều xác nhận sitemap 134 URL, `robots.txt`, metadata VI/EN và liên kết hai chiều giữa bài hướng dẫn với công cụ. [Danh mục công khai](https://a.ap.vn/vi/guides)
+
 ## Phát hành SEO Milestone 1 — 08/12/2026
 
 Production chạy ứng dụng `8a18f240a670422bfa04295af458fd0ea7e93615`, image `device-lab:seo-milestone-1-8a18f24-20261208`. ID image là `sha256:b8ee05e6a07514ba9229652b603cdd1fe37695afa8f9eb89aace58c6f3a61985`. SHA-256 gói `git archive` là `f83aa68d38bca71c302398aff4233b8d9f70d82baab4b4d504566414027ec017`. Commit CI `bd74f6a` khác ứng viên ở hai file E2E. Phần mã và cấu hình dùng khi chạy khớp ứng viên đã đo Lighthouse. [Mã ứng dụng](https://github.com/anhtruc1803/checkall/commit/8a18f240a670422bfa04295af458fd0ea7e93615) · [CI sạch](https://github.com/anhtruc1803/checkall/actions/runs/48030378267) · [Lighthouse](https://github.com/anhtruc1803/checkall/actions/runs/48023247324)

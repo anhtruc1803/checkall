@@ -1,5 +1,13 @@
 # Tiến độ Device Lab
 
+## Đã phát hành SEO Milestone 2 — 09/12/2026
+
+a.ap.vn phục vụ `c3ad1d2`. Mục Hướng dẫn bàn phím có ba bài VI/EN về luyện gõ 10 ngón theo từng hàng, EVKey gõ `dd` hiện Backspace và phân biệt gõ đúp với auto-repeat. Bài viết mở được công cụ tương ứng, công cụ có liên kết quay về bài, và danh mục có trong chân trang. Nội dung ở `src/lib/guides/content.ts`, trang ở `src/app/[locale]/guides/`. [Danh mục VI](https://a.ap.vn/vi/guides) · [Danh mục EN](https://a.ap.vn/en/guides)
+
+Đã xác minh 52 công cụ, 104 trang công cụ VI/EN, bảng xếp hạng tuần, canonical và cặp `hreflang` trực tiếp. Sitemap tăng từ 126 lên 134 URL nhờ hai danh mục và sáu trang bài viết. CI Linux đạt build, lint, typecheck, quét secret, 602 bài unit/tích hợp, 602 bài E2E và Docker smoke. Lighthouse mobile đạt median 99 trên tám trang mới và 99–100 trên tám trang hiện có, qua tổng cộng 72 lượt đo. [Kiểm thử](TESTING.md) · [Hiệu năng](PERFORMANCE.md) · [Triển khai](DEPLOYMENT.md)
+
+Chỉ mục và truy vấn của các bài mới sẽ được đối chiếu trong Search Console khi có quyền truy cập và dữ liệu đủ để so sánh.
+
 ## Đã phát hành SEO Milestone 1 — 08/12/2026
 
 a.ap.vn đang phục vụ commit `8a18f24`. Trang chủ, Kiểm tra bàn phím, Tốc độ gõ tiếng Việt và Key Chatter có title và mô tả SEO riêng cho VI/EN trong `src/lib/seo/copy.ts`. `src/lib/seo/metadata.ts` và `src/app/sitemap.ts` dùng chung URL thay thế trực tiếp. Cấu hình Next Intl trong `src/lib/i18n/routing.ts` bỏ HTTP header `Link` khai báo `hreflang` trùng. `x-default` trỏ thẳng vào bản VI tương ứng. URL đề thi dùng canonical của trang Thi gõ để gộp tín hiệu tìm kiếm, còn liên kết đề vẫn mở đúng chế độ. [Commit ứng dụng](https://github.com/anhtruc1803/checkall/commit/8a18f240a670422bfa04295af458fd0ea7e93615)

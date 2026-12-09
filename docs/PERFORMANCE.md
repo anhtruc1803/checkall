@@ -1,5 +1,20 @@
 # Hiệu năng và kết quả đo
 
+## SEO Milestone 2 — Lighthouse mobile trước triển khai, 09/12/2026
+
+So sánh `8a18f24` với `c3ad1d2` trên tám trang hiện có, gồm trang chủ, Kiểm tra bàn phím, Key Chatter và Thi gõ ở VI/EN. Mỗi trang được đo ba lần trên mỗi bản. Ứng viên đạt cùng median theo từng trang, từ 99 đến 100. Median FCP và LCP của ứng viên từ 1.211 đến 1.213 ms, TBT từ 53,5 đến 108 ms và CLS từ 0,0003 đến 0,0220. Cả 12 lượt Thi gõ xác minh API bảng tuần đang bật. [48 phép đo đối chiếu](https://github.com/anhtruc1803/checkall/actions/runs/48208115929)
+
+Tám trang mới trong mục Hướng dẫn được đo ba lần trên `c3ad1d2`. Mỗi lượt dùng profile Chromium mới trên Linux, kiểm tra đúng đường dẫn, locale và nội dung bài, với 0 script ngoài origin. Cả tám trang đạt median 99 cho Performance và 100 cho SEO, Accessibility và Best Practices. Bảng ghi median của từng trang. [24 phép đo trang hướng dẫn](https://github.com/anhtruc1803/checkall/actions/runs/48208116357)
+
+| Trang | Performance VI / EN | LCP VI / EN (ms) | TBT VI / EN (ms) | CLS VI / EN |
+| --- | ---: | ---: | ---: | ---: |
+| Danh mục hướng dẫn | 99 / 99 | 1.213 / 1.210 | 118,5 / 112,0 | 0,0142 / 0,0127 |
+| Luyện gõ 10 ngón | 99 / 99 | 1.211 / 1.212 | 130,0 / 104,5 | 0,0147 / 0,0006 |
+| EVKey gõ `dd` | 99 / 99 | 1.212 / 1.211 | 118,0 / 109,0 | 0,0147 / 0,0005 |
+| Gõ đúp và tự lặp | 99 / 99 | 1.212 / 1.211 | 110,5 / 106,0 | 0,0147 / 0,0006 |
+
+JavaScript truyền 184.582 byte trên mỗi trang hướng dẫn. Trên tám trang hiện có, lượng truyền tăng 21 byte JavaScript và 24 byte CSS mỗi trang. Kết quả là số đo lab trước triển khai. Chỉ mục Google và lưu lượng tìm kiếm được theo dõi riêng qua Search Console khi có quyền truy cập.
+
 ## SEO Milestone 1 — Lighthouse mobile trước triển khai, 08/12/2026
 
 So sánh bản đang phục vụ `be52d2c` với ứng viên `8a18f24` trong cùng job Linux. Đo ba lần trên từng trang của mỗi bản, tổng 48 lượt với profile Chromium mới cho từng lượt. Các lượt xác minh đúng trang, không thấy script ngoài origin và xác nhận API bảng tuần ở cả 12 lượt Thi gõ. Bảng ghi median theo trang. [Báo cáo HTML và JSON](https://github.com/anhtruc1803/checkall/actions/runs/48023247324)

@@ -1,5 +1,17 @@
 # Kiểm thử
 
+## SEO Milestone 2 — Hướng dẫn bàn phím, 09/12/2026
+
+`tests/e2e/guides.spec.ts` kiểm tra đường vào mục Hướng dẫn từ chân trang, ba bài ở mỗi ngôn ngữ, liên kết tới bản dịch, nút mở đúng công cụ và liên kết ngược từ công cụ. Kiểm tra canonical và `hreflang` sau điều hướng, mã 404 của slug lạ, reflow 320 px và axe ở Light/Dark. `tests/e2e/seo.spec.ts` xác minh cặp ngôn ngữ của toàn bộ 134 URL, gồm tám trang mới thuộc `/guides`.
+
+QA local thấy Chromium còn giữ canonical trang trước khi đi qua các liên kết hướng dẫn bằng điều hướng App Router. Đã chuyển liên kết qua các trang hướng dẫn sang tải tài liệu đích để có đúng metadata. Bản cuối đạt build 144 mục, typecheck, lint, quét secret, ba bài unit i18n và 12 lượt E2E tập trung trên Chromium, Firefox, WebKit và Chromium giả lập mobile. Đã xem bản hiển thị danh mục EN ở 1.440 px và bài EVKey VI ở 390 px.
+
+Lượt Lighthouse đầu dừng vì bộ xác minh chỉ nhận cấu trúc trang chủ, danh mục công cụ và trang công cụ. Commit `c3ad1d2` thêm thuộc tính nhận dạng danh mục hướng dẫn và slug bài viết để kiểm tra đúng nội dung cùng URL, locale và dấu hiệu tải tài nguyên ngoài origin. Bản này chạy lại đủ 12 lượt E2E tập trung và dùng cho toàn bộ lần đo nghiệm thu. [Lượt đo đầu](https://github.com/anhtruc1803/checkall/actions/runs/48207514750)
+
+CI Linux sạch trên `c3ad1d2` đạt lint, typecheck, quét secret, build, 602 bài unit/tích hợp trên 48 file và 602 bài E2E. Sáu bài Permissions Policy được bỏ qua theo hỗ trợ của Firefox và WebKit. Docker smoke đạt healthcheck, Nginx, VI/EN, restart/shutdown và kiểm tra dữ liệu bảng tuần. [Kết quả CI](https://github.com/anhtruc1803/checkall/actions/runs/48208067629)
+
+Sau khi triển khai, đối chiếu metadata của tám trang mới và tám trang ưu tiên sẵn có qua HTTPS công khai, cùng liên kết bài viết và công cụ, chuyển hướng tên miền cũ, robots.txt và sitemap 134 URL. Kiểm tra trực tiếp origin xác nhận đủ 104 trang công cụ, bảng tuần và quyền riêng tư của email. Chromium qua HTTPS xác minh tải hai khổ PNG, khách bị chặn ở API quản trị và nhật ký Key Chatter mở trực tiếp trên Chromium giả lập mobile. Phiên kiểm tra đọc bảng tuần mà không gửi điểm. [Danh mục trên HTTPS](https://a.ap.vn/vi/guides)
+
 ## SEO Milestone 1 — 08/12/2026
 
 `tests/e2e/seo.spec.ts` kiểm tra tám trang ưu tiên VI/EN có title và description riêng, canonical trỏ đúng URL, HTML có đủ ba giá trị `hreflang` và HTTP header hết khai báo trùng. Bài thi gõ có tham số `challenge` vẫn trỏ canonical về trang chính. Bài kiểm tra cả 126 URL trong sitemap, xác nhận cặp VI/EN và `x-default` đều trỏ vào sitemap, đồng thời loại trang quản trị và URL tham số khỏi danh sách.
