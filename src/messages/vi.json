@@ -1,4 +1,10 @@
 {
+  "guides": {
+    "title": "Hướng dẫn bàn phím",
+    "description": "Luyện gõ 10 ngón, kiểm tra phím bị lặp và hiểu ảnh hưởng của bộ gõ tiếng Việt khi thử bàn phím.",
+    "openTool": "Mở công cụ {tool}",
+    "footerNavigation": "Liên kết cuối trang"
+  },
   "textTools": {
     "input": "Văn bản gốc",
     "placeholder": "Nhập hoặc dán văn bản tại đây…",

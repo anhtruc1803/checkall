@@ -497,6 +497,12 @@ details p {
   color: var(--color-muted);
   flex-wrap: wrap;
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  align-items: flex-start;
+}
 .breadcrumb {
   display: flex;
   align-items: center;

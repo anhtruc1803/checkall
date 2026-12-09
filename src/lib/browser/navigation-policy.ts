@@ -3,7 +3,11 @@ export function isMicrophonePath(path: string): boolean {
 }
 export function requiresDocumentNavigation(current: string, target: string): boolean {
   return [current, target].some(
-    (path) => isMicrophonePath(path) || isCameraPath(path) || isGamepadPath(path),
+    (path) =>
+      /^\/(vi|en)\/guides(?:\/|[?#]|$)/.test(path) ||
+      isMicrophonePath(path) ||
+      isCameraPath(path) ||
+      isGamepadPath(path),
   );
 }
 export function isCameraPath(path: string): boolean {

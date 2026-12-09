@@ -6,6 +6,7 @@ import { ChevronRight, ShieldCheck, ArrowRight } from 'lucide-react';
 import { publishedTools as tools, findTool, toolHref } from '@/lib/tools/registry';
 import type { Locale } from '@/lib/i18n/routing';
 import { toolMetadataCopy } from '@/lib/seo/copy';
+import { guides, guidePath } from '@/lib/guides/content';
 import { pageMetadata } from '@/lib/seo/metadata';
 import { ToolArtwork, ToolIcon } from '@/components/tools/tool-visual';
 import { ToolNavigation } from '@/components/tools/tool-navigation';
@@ -37,6 +38,7 @@ export default async function ToolPage({ params }: { params: Promise<Params> }) 
   setRequestLocale(locale);
   const t = await getTranslations(),
     copy = tool.copy[locale];
+  const guide = guides.find(({ toolId }) => toolId === tool.id);
   const site = process.env.SITE_URL ?? 'http://localhost:3000';
   const breadcrumbs = {
     '@context': 'https://schema.org',
@@ -151,6 +153,19 @@ export default async function ToolPage({ params }: { params: Promise<Params> }) 
                 </p>
               );
             })}
+            {guide && (
+              <p style={{ marginTop: 14 }}>
+                <Link
+                  className="text-link"
+                  prefetch={false}
+                  style={{ whiteSpace: 'normal' }}
+                  href={`/${locale}${guidePath(guide.slug)}`}
+                >
+                  {guide.copy[locale].title}
+                  <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </p>
+            )}
           </section>
         </aside>
       </div>

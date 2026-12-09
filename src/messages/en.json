@@ -1,4 +1,10 @@
 {
+  "guides": {
+    "title": "Keyboard guides",
+    "description": "Learn touch typing, check double-typing keys and understand how Vietnamese input methods affect keyboard tests.",
+    "openTool": "Open {tool}",
+    "footerNavigation": "Footer links"
+  },
   "textTools": {
     "input": "Original text",
     "placeholder": "Type or paste text here…",

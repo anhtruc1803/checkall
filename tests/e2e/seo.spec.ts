@@ -69,8 +69,9 @@ test('priority pages have unique VI/EN metadata and direct language alternates',
     await response.text(),
   );
   const locations = new Set(rows.map(({ url }) => url));
-  expect(rows).toHaveLength(126);
-  expect(locations.size).toBe(126);
+  expect(rows).toHaveLength(134);
+  expect(locations.size).toBe(134);
+  expect(rows.filter(({ url }) => /\/(vi|en)\/guides(?:\/|$)/.test(url ?? ''))).toHaveLength(8);
   for (const { url, alternates } of rows) {
     expect(url).toMatch(/^https?:\/\/[^/]+\/(vi|en)(\/|$)/);
     expect(url).not.toMatch(/\/admin\/|[?#]/);

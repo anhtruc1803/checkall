@@ -1,6 +1,7 @@
 import Link from '@/components/navigation/policy-link';
 import { getTranslations, getLocale } from 'next-intl/server';
 import { Activity } from 'lucide-react';
+import { guidesPath } from '@/lib/guides/content';
 export async function Footer() {
   const t = await getTranslations(),
     locale = await getLocale();
@@ -15,9 +16,14 @@ export async function Footer() {
           © 2026 <span aria-hidden="true">·</span> {t('footer')}
         </span>
       </div>
-      <Link className="text-link" href={`/${locale}/privacy`}>
-        {t('privacyLink')}
-      </Link>
+      <nav className="footer-links" aria-label={t('guides.footerNavigation')}>
+        <Link className="text-link" href={`/${locale}${guidesPath}`}>
+          {t('guides.title')}
+        </Link>
+        <Link className="text-link" href={`/${locale}/privacy`}>
+          {t('privacyLink')}
+        </Link>
+      </nav>
     </footer>
   );
 }
