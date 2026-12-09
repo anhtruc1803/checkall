@@ -32,7 +32,7 @@ export default async function GuidePage({ params }: Props) {
   const primary = publishedTools.find(({ id }) => id === guide.toolId)!;
   const extra = publishedTools.find(({ id }) => id === guide.extraToolId);
   return (
-    <main id="main" className={`section ${styles.page}`}>
+    <main id="main" className={`section ${styles.page}`} data-guide={slug}>
       <article className={styles.prose}>
         <Link className={`text-link ${styles.back}`} href={`/${locale}${guidesPath}`}>
           <ArrowLeft size={16} aria-hidden="true" />

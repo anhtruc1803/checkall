@@ -16,6 +16,7 @@ test('guides are discoverable and link back to the correct localized tools', asy
     await page.goto(`/${locale}`);
     await page.locator(`footer a[href="${indexPath}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${indexPath}$`));
+    await expect(page.locator('main')).toHaveAttribute('data-guide-index', 'true');
     await expect(page.locator('main article')).toHaveCount(3);
     for (const { slug, tool, topic } of entries) {
       const path = `${indexPath}/${slug}`;
@@ -23,6 +24,7 @@ test('guides are discoverable and link back to the correct localized tools', asy
       const link = page.locator(`main a[href="${path}"]`);
       await link.click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(page.locator('main')).toHaveAttribute('data-guide', slug);
       await expect(page.locator('html')).toHaveAttribute('lang', locale);
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(topic);
       await expect(page.locator('main article h2')).toHaveCount(3);

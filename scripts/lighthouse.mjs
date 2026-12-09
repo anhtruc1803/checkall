@@ -124,11 +124,12 @@ async function audit(path, run) {
     const finalUrl = new URL(lhr.finalDisplayedUrl ?? lhr.finalUrl);
     const expectedUrl = new URL(path, base);
     const routeDepth = path.split('/').length - 1;
-    const contentMarker = [
-      'class="category-rail"',
-      'id="catalog-search"',
-      'class="tool-workspace"',
-    ][routeDepth - 1];
+    const guideRoute = /^\/(?:vi|en)\/guides(?:\/([a-z0-9-]+))?$/.exec(expectedUrl.pathname);
+    const guideSlug = guideRoute?.[1];
+    const guideMarker = guideSlug ? `data-guide="${guideSlug}"` : 'data-guide-index="true"';
+    const contentMarker = guideRoute
+      ? guideMarker
+      : ['class="category-rail"', 'id="catalog-search"', 'class="tool-workspace"'][routeDepth - 1];
     if (
       typeof document !== 'string' ||
       !document.includes('id="main"') ||

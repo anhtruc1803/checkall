@@ -19,7 +19,7 @@ export default async function GuidesPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('guides');
   return (
-    <main id="main" className={`section ${styles.page}`}>
+    <main id="main" className={`section ${styles.page}`} data-guide-index="true">
       <header className={styles.intro}>
         <h1>{t('title')}</h1>
         <p>{t('description')}</p>
